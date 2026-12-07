@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; font-src https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; frame-src https://www.youtube.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Material de estudo de judô: as 100 técnicas do Kodokan com vídeo e explicação, exame de faixa, história, vocabulário e simulado. Projeto independente e não oficial.">
+<title>Judô 100 — estudo das técnicas do Kodokan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Shippori+Mincho:wght@500;700&display=swap">
+<style>
+/* Kodokan 100 — estudo de judô para crianças e adultos
+   Paleta acolhedora: azul-marinho suave + coral + dourado quente */
+:root {
+  --bg: #f6f3ee;
+  --surface: #ffffff;
+  --surface-2: #ede8e0;
+  --line: #ddd6cb;
+  --fg: #2a2420;
+  --muted: #7a6e5f;
+  --accent: #d55a3a;
+  --accent-ink: #ffffff;
+  --gold: #c4922a;
+  --green: #2e9e5a;
+  --red-err: #d44040;
+  --blue: #3a7bd5;
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+  --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1c1916; --surface: #272220; --surface-2: #332d28; --line: #443d36;
+    --fg: #f0eae1; --muted: #a89c8e; --accent: #e8705a; --accent-ink: #ffffff;
+    --gold: #d9ad4f; --green: #4cb872; --red-err: #e05555; --blue: #5c9be8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1c1916; --surface: #272220; --surface-2: #332d28; --line: #443d36;
+  --fg: #f0eae1; --muted: #a89c8e; --accent: #e8705a; --accent-ink: #ffffff;
+  --gold: #d9ad4f; --green: #4cb872; --red-err: #e05555; --blue: #5c9be8;
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.6; margin: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+a { color: var(--blue); }
+</style>
+
+<style>
+/* Header */
+header.top { padding-block: 28px 14px; }
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.brand .mark { font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1; color: var(--accent); }
+h1 { font-family: var(--font-body); font-weight: 800; font-size: 28px; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 6px 0 0; font-size: 14px; }
+</style>
+
+</head>
+<body>
+<header class="top wrap">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">柔道</span>
+    <h1>Judô 100</h1>
+  </div>
+  <p class="sub">Material de estudo independente e não oficial: as 100 técnicas do Kodokan com vídeo e explicação, exame de faixa, história do judô, vocabulário do treino e simulado de prova.</p>
+</header>
+
+<style>
+/* Tabs + toolbar */
+.stick { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-top: 6px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; color: var(--muted); font-weight: 700; white-space: nowrap; font-size: 14px; }
+.tab:hover { color: var(--fg); }
+.tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.toolbar { padding-block: 12px; border-top: 1px solid var(--line); }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.search { flex: 1 1 260px; min-width: 0; position: relative; }
+.search input { width: 100%; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px 11px 40px; font: inherit; }
+.search input::placeholder { color: var(--muted); }
+.search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); }
+.progress { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.progress .label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.progress .label b { color: var(--fg); font-weight: 700; }
+.bar { height: 7px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 4px; transition: width .3s; }
+.chips { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.chip { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--line); background: transparent; border-radius: 999px; font-size: 13.5px; color: var(--muted); white-space: nowrap; font-weight: 600; }
+.chip:hover { color: var(--fg); border-color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip small { font-variant-numeric: tabular-nums; opacity: .8; }
+.chip .jp { font-family: var(--font-display); font-weight: 700; }
+.tools { display: flex; gap: 14px; align-items: center; margin-top: 10px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.tools label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.tools input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
+select { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 13px; }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.linkbtn:hover { color: var(--fg); }
+.linkbtn.warn { color: var(--red-err); }
+.spacer { flex: 1; }
+</style>
+
+<div class="stick">
+  <div class="wrap">
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" data-tab="tecnicas">Técnicas</button>
+      <button class="tab" role="tab" data-tab="exame">Exame de faixa</button>
+      <button class="tab" role="tab" data-tab="historia">História</button>
+      <button class="tab" role="tab" data-tab="vocabulario">Vocabulário</button>
+      <button class="tab" role="tab" data-tab="simulado">Simulado</button>
+    </div>
+  </div>
+  <div class="toolbar" id="toolbar">
+    <div class="wrap">
+      <div class="row">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Buscar: seoi, uchi mata, 背負投…" autocomplete="off" aria-label="Buscar golpe">
+        </div>
+        <div class="progress">
+          <div class="label"><span><b id="doneN">0</b> de 100 dominados</span><span id="donePct">0%</span></div>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="barFill"></i></div>
+        </div>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por grupo"></div>
+      <div class="tools">
+        <label><input type="checkbox" id="pend"> Só os que faltam</label>
+        <label for="kyoSel">Exame:
+          <select id="kyoSel">
+            <option value="all">Todos</option>
+            <option value="1">1º Kyô</option><option value="2">2º Kyô</option><option value="3">3º Kyô</option><option value="4">4º Kyô</option><option value="5">5º Kyô</option>
+            <option value="out">Fora do Gokyo</option>
+          </select>
+        </label>
+        <span id="shown"></span>
+        <span class="spacer"></span>
+        <button class="linkbtn" id="reset">Zerar progresso</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Cards and grid */
+main { padding-block: 8px 80px; }
+section.grp { margin-top: 34px; }
+.fam { display: flex; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 14px; flex-wrap: wrap; }
+.fam .kj { font-family: var(--font-display); font-weight: 700; font-size: 28px; color: var(--gold); line-height: 1.1; }
+.fam h2 { margin: 0; font-size: 18px; font-weight: 700; }
+.fam .cnt { margin-left: auto; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.family-title { margin: 44px 0 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.family-title:first-child { margin-top: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.card { position: relative; display: flex; gap: 14px; align-items: center; min-width: 0; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 52px 12px 14px; width: 100%; }
+.card:hover { border-color: var(--accent); background: var(--surface-2); }
+.card .kanji { flex: none; font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.15; color: var(--fg); min-width: 3.2em; max-width: 5.6em; overflow-wrap: anywhere; }
+.card .meta { min-width: 0; display: flex; flex-direction: column; }
+.card .name { font-weight: 700; overflow-wrap: anywhere; }
+.card .num { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.card.done { border-color: color-mix(in srgb, var(--green) 50%, var(--line)); }
+.card.done .name { color: var(--green); }
+.tick { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; color: transparent; }
+.tick:hover { border-color: var(--green); }
+.tick svg { width: 16px; height: 16px; }
+.done .tick, .tick[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.empty { padding: 60px 0; text-align: center; color: var(--muted); }
+</style>
+
+<style>
+
+/* Belt selector */
+.belt-sel { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.belt-sel-btn { background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; text-align: left; cursor: pointer; transition: border-color .2s; }
+.belt-sel-btn:hover { border-color: var(--muted); }
+.belt-sel-btn[aria-pressed="true"] { border-color: var(--gold); background: var(--surface-2); }
+.belt-sel-btn .bsw { height: 8px; border-radius: 4px; margin-bottom: 8px; }
+.belt-sel-btn h4 { font-size: 14px; margin: 0 0 2px; }
+.belt-sel-btn span { font-size: 12px; color: var(--muted); }
+.theory-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+.theory-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.theory-card h4 { margin: 0 0 8px; font-size: 14px; color: var(--accent); font-weight: 700; }
+.theory-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+.theory-card li { margin-bottom: 4px; }
+.ukemi-section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-top: 24px; }
+.ukemi-section h3 { margin: 0 0 8px; font-size: 18px; color: var(--accent); font-weight: 700; }
+.ukemi-section .lead { margin-bottom: 16px; }
+.ukemi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+@media (max-width: 700px) { .ukemi-grid { grid-template-columns: 1fr; } }
+.ukemi-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ukemi-tbl td { padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ukemi-tbl .jn { font-weight: 700; white-space: nowrap; min-width: 110px; padding-right: 12px; }
+.ukemi-tbl .desc-label { color: var(--accent); font-weight: 700; }
+.ukemi-video { aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: #000; }
+.ukemi-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* Text pages */
+.page { padding-top: 26px; }
+.page h2.pt { font-family: var(--font-display); font-size: 26px; margin: 0 0 6px; }
+.lead { color: var(--muted); max-width: 70ch; margin: 0 0 22px; }
+.note { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px 16px; font-size: 13.5px; color: var(--muted); max-width: 80ch; margin: 0 0 22px; }
+.note b { color: var(--fg); }
+h3.sec { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 34px 0 12px; font-weight: 700; }
+
+/* Belts */
+.belts { display: grid; gap: 14px; }
+.belt { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.belt-h { display: flex; align-items: center; gap: 14px; padding: 14px 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.swatch { flex: none; width: 56px; height: 18px; border-radius: 4px; border: 1px solid var(--line); }
+.belt-h h3 { margin: 0; font-size: 18px; font-weight: 700; }
+.belt-h .k { color: var(--muted); font-size: 13px; }
+.belt-h .req { margin-left: auto; font-size: 12.5px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.belt-b { padding: 14px 16px 16px; display: grid; gap: 16px; }
+.belt-b h4 { margin: 0 0 6px; font-size: 13px; font-weight: 700; }
+.belt-b p { margin: 0 0 8px; font-size: 13.5px; color: var(--muted); }
+.belt-b ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+.belt-b li { margin-bottom: 2px; }
+.tchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tchip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border: 1px solid var(--line); background: transparent; border-radius: 8px; font-size: 13px; }
+.tchip:hover { border-color: var(--accent); }
+.tchip .kj { font-family: var(--font-display); font-weight: 700; color: var(--muted); }
+.tchip.done { border-color: var(--green); color: var(--green); }
+.tchip.done .kj { color: var(--green); }
+.bprog { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.bprog .bar { flex: 1 1 140px; min-width: 100px; }
+details.more { font-size: 13px; color: var(--muted); }
+details.more summary { cursor: pointer; margin: 6px 0; }
+details.more .tchips { margin-top: 6px; }
+.kyo-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.kyo-cols h4 { margin: 0 0 8px; font-size: 14px; }
+
+/* Timeline */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 780px; }
+.timeline li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.timeline li:first-child { border-top: 0; }
+.timeline .y { font-family: var(--font-display); font-weight: 700; font-size: 19px; color: var(--gold); line-height: 1.25; }
+.timeline h4 { margin: 0 0 4px; font-size: 16px; }
+.timeline p { margin: 0; color: var(--muted); max-width: 62ch; }
+.cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.pcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.pcard .jp { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2; }
+.pcard h4 { margin: 4px 0 6px; font-size: 15px; }
+.pcard p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.vals { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.vals div { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; }
+.vals b { display: block; font-size: 14px; }
+.vals span { font-size: 13px; color: var(--muted); }
+.bul { margin: 0; padding-left: 20px; max-width: 74ch; }
+.bul li { margin-bottom: 6px; }
+</style>
+
+<style>
+/* Vocabulary */
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+.vrow { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; min-width: 0; }
+.vrow .kj { grid-row: span 2; font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--gold); min-width: 2.4em; overflow-wrap: anywhere; align-self: center; }
+.vrow b { font-size: 14.5px; overflow-wrap: anywhere; }
+.vrow span { font-size: 13px; color: var(--muted); }
+.vrow.nokj { grid-template-columns: 1fr; }
+.vtag { font-style: normal; display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.vtag::before { content: ""; }
+.vtag::before, .vdot { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(128,128,128,.45); }
+.vtag[data-b="0"]::before, .vdot[data-b="0"] { background: #9a9a9a; }
+.vtag[data-b="1"]::before, .vdot[data-b="1"] { background: #2f6fd1; }
+.vtag[data-b="2"]::before, .vdot[data-b="2"] { background: #f0c419; }
+.vtag[data-b="3"]::before, .vdot[data-b="3"] { background: #f08a1c; }
+.vtag[data-b="4"]::before, .vdot[data-b="4"] { background: #2f9e55; }
+.vtag[data-b="5"]::before, .vdot[data-b="5"] { background: #7b3fa8; }
+.vtag[data-b="6"]::before, .vdot[data-b="6"] { background: #7a4a26; }
+.stbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.stbl td, .stbl th { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.stbl th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.stbl .kj { font-family: var(--font-display); font-weight: 700; color: var(--gold); font-size: 18px; }
+.tblwrap { overflow-x: auto; max-width: 560px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+</style>
+
+<style>
+/* Quiz / Simulado */
+.quiz-setup { max-width: 540px; margin: 0 auto; text-align: center; padding: 30px 0; }
+.quiz-setup p { color: var(--muted); margin: 8px 0 20px; }
+.quiz-opt { display: grid; gap: 10px; margin-bottom: 20px; text-align: left; }
+.quiz-opt label { display: flex; gap: 10px; align-items: center; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-weight: 600; }
+.quiz-opt input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; }
+.quiz-opt .desc { font-weight: 400; font-size: 13px; color: var(--muted); display: block; }
+.quiz-num { display: flex; gap: 10px; align-items: center; justify-content: center; margin-bottom: 20px; }
+.quiz-num label { font-weight: 600; }
+.quiz-num select { font-size: 15px; padding: 8px 12px; }
+.btn-start { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: 10px; border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 16px; }
+.btn-start:hover { filter: brightness(1.08); }
+
+.quiz-area { max-width: 640px; }
+.quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.quiz-counter { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.quiz-score-bar { flex: 1 1 200px; min-width: 120px; }
+.quiz-score-bar .bar { height: 8px; }
+.quiz-score-bar .bar i { background: var(--green); }
+.q-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+.q-card .q-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 0 0 8px; }
+.q-card .q-text { font-size: 18px; font-weight: 700; margin: 0 0 20px; line-height: 1.4; }
+.q-card .q-text .q-kj { font-family: var(--font-display); color: var(--gold); font-size: 24px; display: block; margin-top: 4px; }
+.q-opts { display: grid; gap: 8px; }
+.q-opt { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); text-align: left; font-size: 15px; font-weight: 600; width: 100%; }
+.q-opt:hover:not(.locked) { border-color: var(--blue); background: var(--surface-2); }
+.q-opt .q-letter { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: 700; font-size: 13px; color: var(--muted); }
+.q-opt.correct { border-color: var(--green); background: color-mix(in srgb, var(--green) 10%, var(--surface)); }
+.q-opt.correct .q-letter { background: var(--green); color: #fff; }
+.q-opt.wrong { border-color: var(--red-err); background: color-mix(in srgb, var(--red-err) 8%, var(--surface)); }
+.q-opt.wrong .q-letter { background: var(--red-err); color: #fff; }
+.q-expl { margin-top: 14px; padding: 12px 16px; border-radius: 10px; font-size: 14px; }
+.q-expl.ok { background: color-mix(in srgb, var(--green) 10%, var(--surface)); border-left: 3px solid var(--green); }
+.q-expl.err { background: color-mix(in srgb, var(--red-err) 8%, var(--surface)); border-left: 3px solid var(--red-err); }
+.q-expl b { display: block; margin-bottom: 4px; }
+.q-next { margin-top: 16px; display: flex; justify-content: flex-end; }
+.q-next .btn-start { font-size: 14px; padding: 10px 22px; }
+
+/* Quiz result */
+.quiz-result { max-width: 480px; margin: 0 auto; text-align: center; padding: 30px 0; }
+.quiz-result .big-score { font-size: 64px; font-weight: 800; line-height: 1; }
+.quiz-result .big-score.great { color: var(--green); }
+.quiz-result .big-score.ok { color: var(--gold); }
+.quiz-result .big-score.low { color: var(--red-err); }
+.quiz-result .msg { font-size: 18px; font-weight: 700; margin: 8px 0 4px; }
+.quiz-result .detail { color: var(--muted); margin: 0 0 24px; font-variant-numeric: tabular-nums; }
+.quiz-result .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+</style>
+
+<style>
+
+/* Step grid (3 phases) */
+.step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.step-item { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.step-item strong { display: block; color: var(--accent); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+.step-item p { margin: 0; font-size: 14px; line-height: 1.45; }
+
+/* Modal */
+.overlay { position: fixed; inset: 0; z-index: 50; background: rgba(8,6,5,.7); display: flex; align-items: center; justify-content: center; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.modal { width: min(860px, 100%); max-height: 100%; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; }
+.m-head { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px 14px; }
+.m-head .kanji { font-family: var(--font-display); font-weight: 700; font-size: 38px; line-height: 1.1; color: var(--accent); overflow-wrap: anywhere; }
+.m-head .t { min-width: 0; flex: 1; }
+.m-head h3 { margin: 0; font-size: 22px; font-weight: 700; overflow-wrap: anywhere; }
+.m-head p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+.x { flex: none; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: transparent; display: grid; place-items: center; }
+.x:hover { border-color: var(--muted); }
+.player { margin: 0 20px; aspect-ratio: 16 / 9; max-width: 100%; background: #000; border-radius: 10px; overflow: hidden; }
+.player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.watch { margin: 0 20px; padding: 18px 20px; border: 1px dashed var(--line); border-radius: 10px; text-align: center; color: var(--muted); font-size: 14px; }
+.how { margin: 14px 20px 0; padding: 14px 16px; background: var(--surface-2); border-radius: 10px; }
+.how h4 { margin: 0 0 4px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.how p { margin: 0; font-size: 14.5px; }
+.how small { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
+.m-foot { display: flex; gap: 10px; align-items: center; padding: 16px 20px 20px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: transparent; text-decoration: none; color: var(--fg); font-weight: 600; font-size: 14px; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.gold[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.navbtns { display: flex; gap: 8px; }
+.hint { color: var(--muted); font-size: 12px; margin: 0 20px 0; padding-top: 10px; }
+footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 12.5px; }
+</style>
+
+<style>
+/* Mobile */
+@media (max-width: 520px) {
+  h1 { font-size: 22px; }
+  .brand .mark { font-size: 34px; }
+  .grid { grid-template-columns: 1fr; }
+  .timeline li { grid-template-columns: 1fr; gap: 4px; }
+  .belt-h .req { margin-left: 0; text-align: left; flex-basis: 100%; }
+  .m-head { padding: 14px 14px 10px; }
+  .m-head .kanji { font-size: 30px; }
+  .player, .watch, .hint, .how { margin-left: 14px; margin-right: 14px; }
+  .m-foot { padding: 14px; }
+  .navbtns { width: 100%; }
+  .navbtns .btn { flex: 1; justify-content: center; }
+  .q-card { padding: 16px; }
+}
+</style>
+
+<main class="wrap">
+  <div id="v-tecnicas"><div id="list"></div></div>
+  <div id="v-exame" class="page" hidden></div>
+  <div id="v-historia" class="page" hidden></div>
+  <div id="v-vocabulario" class="page" hidden></div>
+  <div id="v-simulado" class="page" hidden></div>
+</main>
+
+<footer>
+  <div class="wrap">Projeto independente e não oficial, sem vínculo com o Kodokan nem com a IJF. Vídeos de demonstração do canal oficial do Kodokan no YouTube (KODOKAN × IJF ACADEMY). Todo o conteúdo audiovisual pertence ao Kodokan e à IJF. Os textos de "Como executar" são resumos de estudo: o vídeo é a referência e seu sensei corrige os detalhes. Seu progresso fica salvo só neste navegador.</div>
+</footer>
+
+<div class="overlay" id="ov" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-head">
+      <div class="kanji" id="mKanji"></div>
+      <div class="t"><h3 id="mTitle"></h3><p id="mSub"></p></div>
+      <button class="x" id="mClose" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div id="mVideo"></div>
+    <div class="how" id="mHow"></div>
+    <p class="hint">Atalhos: ← → trocam de golpe, Esc fecha.</p>
+    <div class="m-foot">
+      <a class="btn primary" id="mLink" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+      <button class="btn gold" id="mDone" aria-pressed="false">Marcar como dominado</button>
+      <span class="spacer"></span>
+      <div class="navbtns">
+        <button class="btn" id="mPrev">← Anterior</button>
+        <button class="btn" id="mNext">Próximo →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+var DATA = [{"g": "te", "i": 1, "k": "背負投", "n": "Seoi-nage", "v": "https://www.youtube.com/watch?v=zIq0xI0ogxk", "ku": "Puxe Uke para frente e para cima na ponta dos pés, abrindo espaço frontal.", "ts": "Gire 180°, encaixe o braço direito sob a axila direita de Uke e flexione os joelhos mantendo o quadril abaixo do centro de gravidade dele.", "ka": "Estenda as pernas, incline o tronco à frente e projete Uke por cima do seu ombro."}, {"g": "te", "i": 2, "k": "一本背負投", "n": "Ippon-seoi-nage", "v": "https://www.youtube.com/watch?v=FQnOlCxo4oI", "ku": "Desequilibre Uke para frente e para o lado direito puxando a manga.", "ts": "Solte a gola, gire o corpo e prenda o braço direito de Uke firmemente sobre seu ombro direito com ambas as mãos.", "ka": "Abaixe o quadril, mantenha o braço preso colado ao peito e projete-o à frente."}, {"g": "te", "i": 3, "k": "背負落", "n": "Seoi-otoshi", "v": "https://www.youtube.com/watch?v=vu1TMVNnq34", "ku": "Puxe Uke fortemente para frente e para baixo.", "ts": "Entre como no Seoi-nage, mas desça um ou ambos os joelhos no tatame baixando bruscamente o centro de gravidade.", "ka": "Continue a tração dos braços para baixo e para frente, derrubando Uke sobre seu ombro sem precisar erguê-lo com o quadril."}, {"g": "te", "i": 4, "k": "体落", "n": "Tai-otoshi", "v": "https://www.youtube.com/watch?v=4x6S3Q-Ktv8", "ku": "Desequilibre Uke para frente e para a diagonal direita.", "ts": "Gire o corpo e estenda a perna direita baixa à frente do tornozelo direito de Uke, bloqueando seu avanço sem varrer.", "ka": "Gire os ombros e puxe ambas as mãos em arco para baixo, fazendo Uke tropeçar sobre sua perna estendida."}, {"g": "te", "i": 5, "k": "肩車", "n": "Kata-guruma", "v": "https://www.youtube.com/watch?v=cnHRhSy8yi4", "ku": "Puxe Uke para frente e para o lado direito, fazendo-o inclinar o tronco.", "ts": "Agache profundamente passando a cabeça sob o braço direito de Uke e carregando-o transversalmente sobre seus ombros.", "ka": "Levante o quadril enquanto gira os ombros para a esquerda, projetando Uke à frente."}, {"g": "te", "i": 6, "k": "掬投", "n": "Sukui-nage", "v": "https://www.youtube.com/watch?v=vU6aJ2kFxoI", "ku": "Desequilibre Uke para trás e para o lado.", "ts": "Desloque-se para a lateral/retaguarda de Uke, envolva seu quadril/coxas por baixo como uma concha e cole o tronco nele.", "ka": "Ergue Uke suspendendo-o com as pernas e o tronco e gira para projetá-lo de costas."}, {"g": "te", "i": 7, "k": "帯落", "n": "Obi-otoshi", "v": "https://www.youtube.com/watch?v=ff8U2TVZIYI", "ku": "Quebre a postura de Uke para frente ou lateralmente.", "ts": "Aproxime-se rapidamente e segure a faixa (Obi) de Uke na região lombar/frontal com uma ou ambas as mãos.", "ka": "Puxe-o contra seu corpo, erga levemente e derrube-o diretamente para baixo e para trás."}, {"g": "te", "i": 8, "k": "浮落", "n": "Uki-otoshi", "v": "https://www.youtube.com/watch?v=6H5tmncOY4Q", "ku": "Aproveite o avanço de Uke e guie sua energia para a diagonal frontal.", "ts": "Recue o pé esquerdo ajoelhando-se no tatame enquanto gira o tronco para abrir passagem.", "ka": "Puxe as mãos em movimento circular contínuo para baixo, fazendo Uke cair à frente sem bloqueio de perna."}, {"g": "te", "i": 9, "k": "隅落", "n": "Sumi-otoshi", "v": "https://www.youtube.com/watch?v=lLU9wv52ni0", "ku": "Desequilibre Uke para o canto traseiro direito (calcanhar direito).", "ts": "Avance o pé esquerdo por fora do pé direito de Uke, alinhando seu tronco na diagonal.", "ka": "Empurre com a mão da gola e puxe com a mão da manga na direção do calcanhar traseiro, derrubando-o no vazio."}, {"g": "te", "i": 10, "k": "山嵐", "n": "Yama-arashi", "v": "https://www.youtube.com/watch?v=MGlyKmSuzdc", "ku": "Desequilibre Uke fortemente para a diagonal frontal direita.", "ts": "Faça pegada alta na mesma lateral (gola e manga do mesmo lado), gire o corpo e posicione a perna direita por fora da perna direita dele.", "ka": "Varra a perna de apoio para trás enquanto gira o tronco e puxa ambos os braços para baixo."}, {"g": "te", "i": 11, "k": "帯取返", "n": "Obi-tori-gaeshi", "v": "https://www.youtube.com/watch?v=bpc82SrunUU", "ku": "Quando Uke estiver curvado à frente, puxe sua cabeça e tronco para baixo.", "ts": "Passe um braço por cima das costas de Uke segurando sua faixa (Obi) e o outro por baixo do braço.", "ka": "Role para trás ou para a diagonal trazendo Uke consigo e virando-o de costas no tatame."}, {"g": "te", "i": 12, "k": "双手刈", "n": "Morote-gari", "v": "https://www.youtube.com/watch?v=BHLQS4K85bs", "ku": "Finte um ataque alto para Uke erguer a guarda e apoiar peso nos calcanhares.", "ts": "Abaixe o nível do quadril, avance com a cabeça colada ao quadril de Uke e abrace ambas as pernas atrás dos joelhos.", "ka": "Puxe as pernas dele para você enquanto empurra seu quadril para frente com o ombro."}, {"g": "te", "i": 13, "k": "朽木倒", "n": "Kuchiki-taoshi", "v": "https://www.youtube.com/watch?v=ZNL47q1aJNY", "ku": "Desequilibre Uke para trás sobre o calcanhar de uma das pernas.", "ts": "Aproxime-se, segure a parte posterior do joelho ou coxa da perna avançada de Uke com uma mão e mantenha a gola com a outra.", "ka": "Ergue a perna segurada enquanto empurra o tronco de Uke para trás até a queda."}, {"g": "te", "i": 14, "k": "踵返", "n": "Kibisu-gaeshi", "v": "https://www.youtube.com/watch?v=tJylJYfBliA", "ku": "Induza Uke a dar um passo à frente colocando peso no pé dianteiro.", "ts": "Abaixe rapidamente o tronco, segure o calcanhar/tornozelo avançado de Uke por trás e mantenha o controle na gola.", "ka": "Puxe o calcanhar para cima e para frente enquanto empurra o ombro dele para trás."}, {"g": "te", "i": 15, "k": "内股すかし", "n": "Uchi-mata-sukashi", "v": "https://www.youtube.com/watch?v=V-RS3uhtVWM", "ku": "Aguarde o momento exato em que Uke lança o Uchi-mata com a perna alta.", "ts": "Recue o quadril e gire o tronco esquivando-se da perna de ataque de Uke, mantendo firme o controle da manga e gola.", "ka": "Acompanhe o impulso circular de Uke no ar e guie sua queda diretamente para frente no tatame."}, {"g": "te", "i": 16, "k": "小内返", "n": "Ko-uchi-gaeshi", "v": "https://www.youtube.com/watch?v=_MWAdYi_LC4", "ku": "Quando Uke atacar com Ko-uchi-gari, absorva o impacto mantendo o equilíbrio.", "ts": "Recue levemente a perna atacada e apoie firmemente o pé de base ajustando a pegada na gola e manga.", "ka": "Gire os ombros e puxe Uke para frente e para baixo na direção em que ele próprio aplicava força."}, {"g": "koshi", "i": 1, "k": "浮腰", "n": "Uki-goshi", "v": "https://www.youtube.com/watch?v=bPKwtB4lyOQ", "ku": "Puxe Uke para frente e para o lado direito.", "ts": "Gire o corpo passando o braço direito pelas costas de Uke (na altura da faixa) e encoste metade do quadril.", "ka": "Gire o quadril e os ombros rapidamente para a esquerda, fazendo Uke flutuar e girar ao redor do seu quadril."}, {"g": "koshi", "i": 2, "k": "大腰", "n": "O-goshi", "v": "https://www.youtube.com/watch?v=yhu1mfy2vJ4", "ku": "Desequilibre Uke para frente sobre a ponta dos pés.", "ts": "Gire 180°, passe o braço direito profundamente nas costas de Uke, flexione os joelhos e coloque todo o quadril abaixo da cintura dele.", "ka": "Estenda os joelhos carregando Uke nas costas e gire os ombros projetando-o à frente."}, {"g": "koshi", "i": 3, "k": "腰車", "n": "Koshi-guruma", "v": "https://www.youtube.com/watch?v=SU7Id6uVJ44", "ku": "Puxe Uke para frente e para a diagonal direita.", "ts": "Gire 180°, envolva o pescoço de Uke com o braço direito (sem estrangular) e encaixe o quadril atravessado.", "ka": "Gire o quadril e incline o tronco à frente fazendo Uke rodar por cima do seu quadril."}, {"g": "koshi", "i": 4, "k": "釣込腰", "n": "Tsurikomi-goshi", "v": "https://www.youtube.com/watch?v=McfzA0yRVt4", "ku": "Ergue Uke para cima e para frente puxando firmemente a gola e a manga.", "ts": "Flexione bem os joelhos para descer o quadril abaixo da faixa de Uke mantendo o braço da gola erguido.", "ka": "Estenda as pernas e gire o tronco projetando Uke por cima do quadril."}, {"g": "koshi", "i": 5, "k": "袖釣込腰", "n": "Sode-tsurikomi-goshi", "v": "https://www.youtube.com/watch?v=QsmAxpmYLOI", "ku": "Desequilibre Uke para frente segurando ambas as mangas.", "ts": "Ergue uma manga acima da sua cabeça enquanto gira 180° por baixo do braço de Uke, encaixando o quadril.", "ka": "Puxe ambas as mangas em arco para baixo e gire o quadril projetando Uke à frente."}, {"g": "koshi", "i": 6, "k": "払腰", "n": "Harai-goshi", "v": "https://www.youtube.com/watch?v=qTo8HlAAkOo", "ku": "Puxe Uke para frente e para a diagonal direita, tirando o peso dos calcanhares.", "ts": "Gire o corpo apoiando-se no pé esquerdo, encoste o quadril direito na virilha/coxa de Uke e cole o tronco.", "ka": "Varra a perna direita de Uke para trás com a parte posterior da sua coxa direita enquanto gira os braços."}, {"g": "koshi", "i": 7, "k": "釣腰", "n": "Tsuri-goshi", "v": "https://www.youtube.com/watch?v=51Htlp7xEvE", "ku": "Puxe Uke para frente quebrando sua postura.", "ts": "Gire o corpo e segure a faixa (Obi) de Uke por cima ou por baixo do braço dele, encaixando o quadril.", "ka": "Ergue Uke pela faixa estendendo as pernas e gire o tronco para projetá-lo."}, {"g": "koshi", "i": 8, "k": "跳腰", "n": "Hane-goshi", "v": "https://www.youtube.com/watch?v=cgIby7HnKzA", "ku": "Puxe Uke para frente e para a diagonal direita.", "ts": "Gire sobre o pé esquerdo e encoste a lateral externa da sua perna direita dobrada contra a parte interna/frontal da coxa de Uke.", "ka": "Salte/impulsione para cima com a perna dobrada e o quadril enquanto gira os ombros para projetar."}, {"g": "koshi", "i": 9, "k": "移腰", "n": "Utsuri-goshi", "v": "https://www.youtube.com/watch?v=4pQd_bEnlf0", "ku": "Quando Uke atacar com golpe de quadril, abaixe o centro de gravidade e bloqueie-o.", "ts": "Abrace a cintura de Uke por trás, erga-o do tatame com a força das pernas e troque a posição colocando seu quadril na frente dele.", "ka": "Gire os ombros e projete Uke à frente como em um O-goshi."}, {"g": "koshi", "i": 10, "k": "後腰", "n": "Ushiro-goshi", "v": "https://www.youtube.com/watch?v=ORIYstuxYT8", "ku": "Esquive um ataque de quadril de Uke recuando a cintura.", "ts": "Abrace Uke por trás na altura da cintura, aproxime seu quadril e erga-o verticalmente do tatame.", "ka": "Afaste o quadril no ar fazendo Uke perder o apoio e cair de costas à sua frente."}, {"g": "ashi", "i": 1, "k": "出足払", "n": "De-ashi-harai", "v": "https://www.youtube.com/watch?v=4BUUvqxi_Kk", "ku": "Guie Uke lateralmente ou em passo à frente para que ele transfira peso para o pé que avança.", "ts": "No instante antes do pé de Uke firmar no tatame, posicione a sola do seu pé contra o tornozelo externo dele.", "ka": "Varra o pé no sentido do movimento dele enquanto gira o volante das mãos para o lado oposto."}, {"g": "ashi", "i": 2, "k": "膝車", "n": "Hiza-guruma", "v": "https://www.youtube.com/watch?v=JPJx9-oAVns", "ku": "Puxe Uke para a diagonal frontal direita, carregando o peso sobre a perna direita dele.", "ts": "Posicione o pé esquerdo recuado e apoie a planta do pé direito logo abaixo da patela do joelho direito de Uke.", "ka": "Gire o tronco e os braços em círculo para a esquerda, fazendo Uke girar sobre o joelho bloqueado."}, {"g": "ashi", "i": 3, "k": "支釣込足", "n": "Sasae-tsurikomi-ashi", "v": "https://www.youtube.com/watch?v=699i--pvYmE", "ku": "Ergue e puxe Uke para frente e para o lado direito (Tsurikomi).", "ts": "Recue o pé direito abrindo espaço e bloqueie o tornozelo inferior direito de Uke com a planta do seu pé esquerdo.", "ka": "Continue erguendo e girando o tronco para a direita até Uke perder a base e rodar à frente."}, {"g": "ashi", "i": 4, "k": "大外刈", "n": "O-soto-gari", "v": "https://www.youtube.com/watch?v=c-A_nP7mKAc", "ku": "Quebre a postura de Uke para o canto traseiro direito, concentrando todo o peso dele no calcanhar direito.", "ts": "Avance o pé esquerdo ao lado do pé direito de Uke, colando peito com peito e elevando a perna direita à frente.", "ka": "Ceife vigorosamente a perna de apoio de Uke para trás com a parte posterior da sua coxa/panturrilha."}, {"g": "ashi", "i": 5, "k": "大内刈", "n": "O-uchi-gari", "v": "https://www.youtube.com/watch?v=0itJFhV9pDQ", "ku": "Empurre Uke para trás e para a diagonal esquerda, fixando o peso na perna esquerda dele.", "ts": "Aproxime o quadril, dê um passo deslizando os pés e enganche sua perna direita por dentro da perna esquerda de Uke.", "ka": "Ceife a perna dele em semicírculo para fora e para trás enquanto empurra seu tronco para o tatame."}, {"g": "ashi", "i": 6, "k": "小外刈", "n": "Ko-soto-gari", "v": "https://www.youtube.com/watch?v=jeQ541ScLB4", "ku": "Desequilibre Uke para o canto traseiro direito.", "ts": "Aproxime-se pela lateral e posicione a planta do seu pé esquerdo atrás do calcanhar direito de Uke.", "ka": "Ceife o calcanhar dele para frente e para o lado enquanto empurra os ombros dele para trás."}, {"g": "ashi", "i": 7, "k": "小内刈", "n": "Ko-uchi-gari", "v": "https://www.youtube.com/watch?v=3Jb3tZvr9Ng", "ku": "Desequilibre Uke para trás sobre o calcanhar direito.", "ts": "Entre o quadril próximo e encaixe a planta do seu pé direito por dentro do calcanhar direito de Uke.", "ka": "Varra o calcanhar dele para frente na direção dos dedos do pé enquanto empurra a gola para trás."}, {"g": "ashi", "i": 8, "k": "送足払", "n": "Okuri-ashi-harai", "v": "https://www.youtube.com/watch?v=nw1ZdRjrdRI", "ku": "Desloque Uke lateralmente para que seus pés se aproximem no passo.", "ts": "Acompanhe o ritmo lateral de Uke e encoste a planta do pé esquerdo no tornozelo direito dele no momento em que os pés se juntam.", "ka": "Varra ambos os pés juntos na direção do deslocamento enquanto gira os braços em sentido contrário."}, {"g": "ashi", "i": 9, "k": "内股", "n": "Uchi-mata", "v": "https://www.youtube.com/watch?v=iUpSu5J-bgw", "ku": "Puxe Uke em círculo para frente e para a esquerda, abrindo sua base.", "ts": "Gire sobre o pé esquerdo de apoio posicionando-o no centro entre os pés de Uke e incline o tronco à frente.", "ka": "Eleve a perna direita estendida por entre as coxas de Uke enquanto gira os braços para baixo."}, {"g": "ashi", "i": 10, "k": "小外掛", "n": "Ko-soto-gake", "v": "https://www.youtube.com/watch?v=8b6kY4s4zH4", "ku": "Desequilibre Uke para trás e para a diagonal.", "ts": "Aproxime-se e enganche firmemente a panturrilha/calcanhar por trás da perna de apoio de Uke.", "ka": "Trave a perna enganchada para impedir qualquer recuo e empurre o tronco de Uke diretamente para trás."}, {"g": "ashi", "i": 11, "k": "足車", "n": "Ashi-guruma", "v": "https://www.youtube.com/watch?v=ROeayhvom9U", "ku": "Puxe Uke para a diagonal frontal direita.", "ts": "Gire o corpo posicionando o pé esquerdo à frente e estenda a perna direita reta na altura do joelho de Uke sem varrer.", "ka": "Gire os ombros e os braços para baixo, fazendo Uke rodar sobre sua perna estendida."}, {"g": "ashi", "i": 12, "k": "払釣込足", "n": "Harai-tsurikomi-ashi", "v": "https://www.youtube.com/watch?v=gGPXvWL8VbE", "ku": "Ergue e puxe Uke para frente (Tsurikomi) fazendo-o dar um passo à frente.", "ts": "Recue o pé de apoio e posicione a planta do pé de ataque contra o tornozelo da perna que avança.", "ka": "Varra o pé de Uke para trás no momento do passo enquanto mantém a tração alta dos braços."}, {"g": "ashi", "i": 13, "k": "大車", "n": "O-guruma", "v": "https://www.youtube.com/watch?v=SnZciTAY9vc", "ku": "Desequilibre Uke para frente e para a diagonal direita.", "ts": "Gire o tronco e passe a perna direita estendida alta na altura da virilha/quadril de Uke como um eixo.", "ka": "Puxe com ambos os braços em círculo fazendo o corpo de Uke girar por cima da sua perna elevada."}, {"g": "ashi", "i": 14, "k": "大外車", "n": "O-soto-guruma", "v": "https://www.youtube.com/watch?v=92KbCm6pQeI", "ku": "Quebre a postura de Uke para trás sobre ambos os calcanhares.", "ts": "Avance o pé esquerdo e passe a perna direita estendida por trás de ambas as pernas de Uke.", "ka": "Puxe os braços para baixo e gire o tronco projetando Uke por cima da sua perna direita."}, {"g": "ashi", "i": 15, "k": "大外落", "n": "O-soto-otoshi", "v": "https://www.youtube.com/watch?v=2DsVvDw7b8g", "ku": "Desequilibre Uke para o canto traseiro direito.", "ts": "Entre como no O-soto-gari, passe a perna direita atrás da coxa direita de Uke e apoie o pé no tatame atrás dele.", "ka": "Com o pé cravado no tatame bloqueando a perna dele, empurre Uke para baixo e para trás."}, {"g": "ashi", "i": 16, "k": "燕返", "n": "Tsubame-gaeshi", "v": "https://www.youtube.com/watch?v=GwweWqqFB5g", "ku": "Aguarde Uke atacar seu pé avançado com De-ashi-harai.", "ts": "Retire rapidamente o pé atacado passando-o por cima da varrida de Uke e apoie-o no tatame.", "ka": "Com o mesmo pé que esquivou, contra-ataque varrendo imediatamente o pé de apoio de Uke."}, {"g": "ashi", "i": 17, "k": "大外返", "n": "O-soto-gaeshi", "v": "https://www.youtube.com/watch?v=8ZjM3X_EANo", "ku": "Quando Uke tentar aplicar O-soto-gari, resista firmando o quadril e baixando a base.", "ts": "Aproveite o momento em que Uke está apoiado em apenas uma perna com o tronco inclinado.", "ka": "Ceife a perna de apoio de Uke com seu próprio O-soto-gari na direção oposta."}, {"g": "ashi", "i": 18, "k": "大内返", "n": "O-uchi-gaeshi", "v": "https://www.youtube.com/watch?v=dCyZTXyjIXE", "ku": "Absorva o ataque de O-uchi-gari de Uke mantendo o equilíbrio na perna de base.", "ts": "Gire o tronco para o lado da perna enganchada, puxando a gola e a manga de Uke.", "ka": "Redirecione o impulso de Uke para frente e para o lado, derrubando-o de costas."}, {"g": "ashi", "i": 19, "k": "跳腰返", "n": "Hane-goshi-gaeshi", "v": "https://www.youtube.com/watch?v=9bZAZSBtnGs", "ku": "Bloqueie a entrada de Hane-goshi de Uke baixando o quadril e controlando a gola.", "ts": "Com Uke apoiado em uma única perna de base, posicione sua perna por trás da perna de apoio dele.", "ka": "Ceife a perna de base de Uke para trás enquanto empurra o tronco dele contra o tatame."}, {"g": "ashi", "i": 20, "k": "払腰返", "n": "Harai-goshi-gaeshi", "v": "https://www.youtube.com/watch?v=4U3It-7PPsc", "ku": "Defenda o Harai-goshi de Uke recuando o quadril e mantendo a postura firme.", "ts": "Aproveite a perna de apoio solitária de Uke e encaixe sua perna por trás do calcanhar/panturrilha dele.", "ka": "Varra a perna de apoio dele para frente enquanto empurra suas costas para trás."}, {"g": "ashi", "i": 21, "k": "内股返", "n": "Uchi-mata-gaeshi", "v": "https://www.youtube.com/watch?v=Sy6sLWxkWYw", "ku": "Suporte a elevação do Uchi-mata de Uke mantendo a base firme na perna externa.", "ts": "Deslize sua perna livre por trás da perna de apoio de Uke.", "ka": "Varra a perna de apoio dele enquanto gira os ombros para derrubá-lo de costas."}, {"g": "ma", "i": 1, "k": "巴投", "n": "Tomoe-nage", "v": "https://www.youtube.com/watch?v=880WbHvHv6A", "ku": "Puxe Uke para frente fazendo-o dar um passo e inclinar o tronco.", "ts": "Deslize o pé esquerdo entre os pés de Uke, sente-se próximo ao calcanhar dele e apoie a planta do pé direito na parte inferior do abdômen de Uke.", "ka": "Role para trás mantendo a tração dos braços e estenda a perna direita projetando Uke em arco por cima da sua cabeça."}, {"g": "ma", "i": 2, "k": "隅返", "n": "Sumi-gaeshi", "v": "https://www.youtube.com/watch?v=5VhduA5xkbA", "ku": "Desequilibre Uke para a diagonal frontal direita enquanto ele mantém postura curvada.", "ts": "Sente-se próximo ao pé direito de Uke e encaixe o peito do seu pé/canela direita por dentro da coxa esquerda dele.", "ka": "Role para trás para o canto esquerdo erguendo a coxa de Uke com sua perna e girando-o por cima."}, {"g": "ma", "i": 3, "k": "引込返", "n": "Hikikomi-gaeshi", "v": "https://www.youtube.com/watch?v=92zUYWBp5N8", "ku": "Segure a faixa nas costas de Uke por cima do ombro e puxe sua cabeça para baixo.", "ts": "Sente-se perto dos pés de Uke e coloque o peito do pé na parte interna da coxa oposta dele.", "ka": "Role para trás trazendo Uke consigo pela faixa e girando-o para cair de costas."}, {"g": "ma", "i": 4, "k": "俵返", "n": "Tawara-gaeshi", "v": "https://www.youtube.com/watch?v=TmTWgrmViZc", "ku": "Quando Uke atacar suas pernas (como Morote-gari), espalhe o peso sobre as costas dele.", "ts": "Abrace o tronco de Uke por cima passando os braços ao redor de seu peito/costelas.", "ka": "Deite-se para trás arqueando o corpo e role para o lado, virando Uke de costas no tatame."}, {"g": "ma", "i": 5, "k": "裏投", "n": "Ura-nage", "v": "https://www.youtube.com/watch?v=Fgi9b8DJ5sQ", "ku": "Quando Uke girar as costas para um ataque, cole seu peito na lateral/costas dele.", "ts": "Abrace a cintura de Uke, flexione os joelhos descendo o quadril abaixo do dele e erga-o.", "ka": "Arqueie o tronco para trás e para o lado projetando Uke por cima do seu ombro."}, {"g": "yoko", "i": 1, "k": "横落", "n": "Yoko-otoshi", "v": "https://www.youtube.com/watch?v=MnNG67pF_a0", "ku": "Desequilibre Uke fortemente para a lateral direita.", "ts": "Deslize a perna esquerda estendida por fora do tornozelo direito de Uke enquanto se deixa cair sobre o lado esquerdo.", "ka": "Continue puxando os braços para baixo na lateral, derrubando Uke sobre a perna bloqueada."}, {"g": "yoko", "i": 2, "k": "谷落", "n": "Tani-otoshi", "v": "https://www.youtube.com/watch?v=3b9Me3Fohpk", "ku": "Desequilibre Uke para trás sobre ambos os calcanhares.", "ts": "Posicione-se atrás/lateralmente a Uke, estenda a perna esquerda por trás de ambos os tornozelos dele e caia de lado.", "ka": "Puxe Uke para trás por cima da sua perna estendida enquanto controla seu tronco."}, {"g": "yoko", "i": 3, "k": "跳巻込", "n": "Hane-makikomi", "v": "https://www.youtube.com/watch?v=6CRBGLGz9j8", "ku": "Puxe Uke para frente e para a diagonal direita.", "ts": "Entre como no Hane-goshi, mas solte a gola envolvendo o braço direito de Uke sob sua axila.", "ka": "Gire o corpo para o tatame enrolando Uke consigo sobre o seu lado direito."}, {"g": "yoko", "i": 4, "k": "外巻込", "n": "Soto-makikomi", "v": "https://www.youtube.com/watch?v=bWG9O1BVKtQ", "ku": "Puxe Uke para frente e para a diagonal direita.", "ts": "Gire 180°, passe o braço direito por fora do braço direito de Uke prendendo-o e posicione a perna direita à frente dele.", "ka": "Role lateralmente para frente no tatame enrolando Uke por cima do seu corpo."}, {"g": "yoko", "i": 5, "k": "内巻込", "n": "Uchi-makikomi", "v": "https://www.youtube.com/watch?v=5BowcjduxVc", "ku": "Desequilibre Uke para frente puxando o braço direito dele.", "ts": "Gire por baixo do braço direito de Uke envolvendo-o por dentro e encaixando o quadril.", "ka": "Projete-se lateralmente para o tatame girando Uke por cima do seu tronco."}, {"g": "yoko", "i": 6, "k": "浮技", "n": "Uki-waza", "v": "https://www.youtube.com/watch?v=weVOpJ63gII", "ku": "Puxe Uke para o canto frontal direito fazendo-o avançar o pé direito.", "ts": "Estenda a perna esquerda à frente do pé direito de Uke e caia sobre seu lado esquerdo.", "ka": "Com um movimento circular contínuo dos braços, faça Uke flutuar e cair de costas à frente."}, {"g": "yoko", "i": 7, "k": "横分", "n": "Yoko-wakare", "v": "https://www.youtube.com/watch?v=bp1tscHlePI", "ku": "Desequilibre Uke para a diagonal frontal direita.", "ts": "Passe ambas as pernas estendidas à frente dos pés de Uke caindo de lado no tatame.", "ka": "Puxe os braços em arco para baixo projetando Uke à frente enquanto seu corpo desliza perpendicularmente."}, {"g": "yoko", "i": 8, "k": "横車", "n": "Yoko-guruma", "v": "https://www.youtube.com/watch?v=MehP6I5cY2c", "ku": "Quando Uke atacar por trás (como Ura-nage), abaixe o quadril e entre pela frente.", "ts": "Passe a perna entre as pernas de Uke e caia de lado encaixando a cintura.", "ka": "Gire os ombros e role lateralmente projetando Uke em roda por cima do seu corpo."}, {"g": "yoko", "i": 9, "k": "横掛", "n": "Yoko-gake", "v": "https://www.youtube.com/watch?v=tP1Sj1uDfSo", "ku": "Desequilibre Uke para o lado direito concentrando o peso no pé direito dele.", "ts": "Enganche o tornozelo externo direito de Uke com a planta do seu pé esquerdo enquanto cai lateralmente.", "ka": "Varra o pé enganchado para cima enquanto puxa o tronco de Uke para o lado oposto."}, {"g": "yoko", "i": 10, "k": "抱分", "n": "Daki-wakare", "v": "https://www.youtube.com/watch?v=Hr0cOMGBDYo", "ku": "Quando Uke estiver em posição de quatro apoios (tartaruga) no solo.", "ts": "Abrace o tronco de Uke por cima, erga-o levemente do tatame e caia lateralmente para trás.", "ka": "Gire o tronco no ar virando Uke de costas no tatame."}, {"g": "yoko", "i": 11, "k": "大外巻込", "n": "O-soto-makikomi", "v": "https://www.youtube.com/watch?v=DGDv2oMwmas", "ku": "Desequilibre Uke para o canto traseiro direito.", "ts": "Entre como no O-soto-gari, mas envolva o braço direito de Uke sob sua axila.", "ka": "Ceife a perna de apoio enquanto gira e cai lateralmente enrolando Uke no tatame."}, {"g": "yoko", "i": 12, "k": "内股巻込", "n": "Uchi-mata-makikomi", "v": "https://www.youtube.com/watch?v=jZXENTLpJCI", "ku": "Puxe Uke para frente e para a diagonal.", "ts": "Ataque com Uchi-mata elevando a perna interna enquanto prende o braço de Uke.", "ka": "Gire o corpo para o tatame completando a projeção em rolamento lateral."}, {"g": "yoko", "i": 13, "k": "払巻込", "n": "Harai-makikomi", "v": "https://www.youtube.com/watch?v=VBaHzKaCXss", "ku": "Desequilibre Uke para frente e para a direita.", "ts": "Inicie o Harai-goshi varrendo a perna enquanto envolve o braço de Uke.", "ka": "Acompanhe a queda girando lateralmente até o solo com Uke."}, {"g": "yoko", "i": 14, "k": "小内巻込", "n": "Ko-uchi-makikomi", "v": "https://www.youtube.com/watch?v=_1eygIXLD_w", "ku": "Desequilibre Uke para trás sobre o calcanhar.", "ts": "Enganche o Ko-uchi-gari por dentro da perna e mergulhe por baixo do braço de Uke.", "ka": "Role para frente e para o lado prendendo a perna e derrubando Uke de costas."}, {"g": "yoko", "i": 15, "k": "蟹挟", "n": "Kani-basami", "v": "https://www.youtube.com/watch?v=OR-HGHnarYc", "ku": "⚠ Técnica proibida em competições modernas — apenas Kata/estudo.", "ts": "Apoiando a mão no tatame, salte colocando uma perna à frente do abdômen e a outra atrás dos joelhos de Uke.", "ka": "Feche as pernas em movimento de tesoura derrubando Uke para trás."}, {"g": "yoko", "i": 16, "k": "河津掛", "n": "Kawazu-gake", "v": "https://www.youtube.com/watch?v=w6G57bWACi0", "ku": "⚠ Técnica proibida em competições modernas — apenas Kata/estudo.", "ts": "Enrole sua perna por dentro e ao redor da perna de Uke enquanto envolve seu pescoço/ombro.", "ka": "Caia para trás junto com Uke mantendo a perna entrelaçada."}, {"g": "osae", "i": 1, "k": "袈裟固", "n": "Kesa-gatame", "v": "https://www.youtube.com/watch?v=NDaQuJOFBYk", "ku": "Com Uke de costas no tatame, controle seu braço direito prendendo-o firmemente sob sua axila esquerda.", "ts": "Sente-se lateralmente próximo ao tronco de Uke, passe o braço direito por trás do pescoço dele segurando a gola e abra as pernas em base larga.", "ka": "Abaixe a cabeça, pressione as costelas sobre o peito de Uke e mantenha o quadril baixo."}, {"g": "osae", "i": 2, "k": "崩袈裟固", "n": "Kuzure-kesa-gatame", "v": "https://www.youtube.com/watch?v=Q2fb9jaoUFQ", "ku": "Controle o braço direito de Uke sob sua axila esquerda.", "ts": "Em vez de envolver o pescoço, passe o braço direito por baixo da axila esquerda de Uke segurando o ombro/gola ou apoiando a mão no tatame.", "ka": "Abra bem a base das pernas e pressione o peso do tronco sobre o peito de Uke."}, {"g": "osae", "i": 3, "k": "後袈裟固", "n": "Ushiro-kesa-gatame", "v": "https://www.youtube.com/watch?v=SBapox2M2dE", "ku": "Posicione-se na diagonal voltado para os pés de Uke.", "ts": "Prenda um braço de Uke sob sua axila, segure a faixa ou calça com a outra mão e estenda as pernas em base.", "ka": "Pressione as costas/ombro contra o peito de Uke impedindo que ele gire."}, {"g": "osae", "i": 4, "k": "肩固", "n": "Kata-gatame", "v": "https://www.youtube.com/watch?v=zQR3IOXxO_Q", "ku": "Empurre o braço direito de Uke cruzando-o contra o próprio pescoço dele.", "ts": "Passe seu braço direito por trás da cabeça de Uke, una as mãos em pegada firme e apoie o ombro/cabeça contra o braço dele.", "ka": "Ajoelhe-se ou estenda a perna externa em base, comprimindo o ombro e o pescoço de Uke contra o tatame."}, {"g": "osae", "i": 5, "k": "上四方固", "n": "Kami-shiho-gatame", "v": "https://www.youtube.com/watch?v=HFuMjOv0WN8", "ku": "Posicione-se atrás da cabeça de Uke deitado de costas.", "ts": "Passe ambos os braços por baixo dos braços de Uke e segure firmemente a faixa nas laterais da cintura.", "ka": "Abaixe o quadril estendendo as pernas para trás e pressione o peito sobre o rosto/tórax superior de Uke."}, {"g": "osae", "i": 6, "k": "崩上四方固", "n": "Kuzure-kami-shiho-gatame", "v": "https://www.youtube.com/watch?v=YUrogQWdwiY", "ku": "A partir da cabeça de Uke, controle um de seus braços prendendo-o sob sua axila.", "ts": "Segure a faixa com uma mão passando por baixo do braço livre e a gola traseira com a outra.", "ka": "Mantenha o quadril baixo e o peso concentrado sobre os ombros de Uke."}, {"g": "osae", "i": 7, "k": "横四方固", "n": "Yoko-shiho-gatame", "v": "https://www.youtube.com/watch?v=TT7XJVSEQxA", "ku": "Posicione-se perpendicularmente (90°) ao lado do tronco de Uke.", "ts": "Passe um braço por baixo da cabeça segurando a gola e o outro entre as pernas de Uke segurando a faixa.", "ka": "Cole o peito no tórax de Uke, abaixe o quadril e apoie os joelhos/dedos dos pés firmes no tatame."}, {"g": "osae", "i": 8, "k": "縦四方固", "n": "Tate-shiho-gatame", "v": "https://www.youtube.com/watch?v=55-rFmBx53g", "ku": "Monte sobre o tronco de Uke deitado de costas.", "ts": "Enganche seus pés por dentro das coxas de Uke e passe um braço por trás do pescoço envolvendo também um braço dele.", "ka": "Abaixe o quadril pressionando o abdômen sobre Uke e abra o braço livre no tatame para equilíbrio."}, {"g": "osae", "i": 9, "k": "浮固", "n": "Uki-gatame", "v": "https://www.youtube.com/watch?v=e_lAjik1SUM", "ku": "Após defender uma tentativa de chave de braço (Juji-gatame), mantenha o braço de Uke preso.", "ts": "Apoie um joelho no tatame e o outro pé firme ao lado do tronco de Uke, segurando a gola oposta.", "ka": "Pressione o ombro e o joelho sobre o tórax de Uke mantendo-o com as costas fixas no solo."}, {"g": "osae", "i": 10, "k": "裏固", "n": "Ura-gatame", "v": "https://www.youtube.com/watch?v=eeAHZB0v3XY", "ku": "Com Uke de costas, posicione-se de costas para o tronco dele.", "ts": "Passe os braços por baixo dos ombros/axilas de Uke segurando as golas ou mãos.", "ka": "Pressione suas costas firmemente sobre o peito de Uke abrindo as pernas em base."}, {"g": "shime", "i": 1, "k": "並十字絞", "n": "Nami-juji-jime", "v": "https://www.youtube.com/watch?v=k2cHry9HByQ", "ku": "Com Uke à sua frente ou na guarda, abra a gola dele.", "ts": "Cruze os braços inserindo ambas as mãos profundamente nas golas com as palmas voltadas para baixo (polegares por dentro).", "ka": "Gire os pulsos para fora e puxe os cotovelos para baixo e para trás comprimindo as artérias carótidas."}, {"g": "shime", "i": 2, "k": "逆十字絞", "n": "Gyaku-juji-jime", "v": "https://www.youtube.com/watch?v=t3tQriIPdlI", "ku": "Aproxime o tronco de Uke quebrando sua postura.", "ts": "Cruze os braços segurando ambas as golas com as palmas voltadas para cima (quatro dedos por dentro).", "ka": "Abra os cotovelos para os lados e gire os pulsos aplicando pressão lateral no pescoço."}, {"g": "shime", "i": 3, "k": "片十字絞", "n": "Kata-juji-jime", "v": "https://www.youtube.com/watch?v=3VZVUAmiMD8", "ku": "Controle a gola de Uke aproximando seu tronco.", "ts": "Cruze os braços com uma mão com a palma para cima (quatro dedos dentro) e a outra com a palma para baixo (polegar dentro).", "ka": "Gire os pulsos simultaneamente fechando o espaço no pescoço de Uke."}, {"g": "shime", "i": 4, "k": "裸絞", "n": "Hadaka-jime", "v": "https://www.youtube.com/watch?v=9f0n8jez7iA", "ku": "Posicione-se atrás de Uke quebrando seu equilíbrio para trás.", "ts": "Passe o antebraço direito ao redor da frente do pescoço de Uke, una as mãos e apoie a mão esquerda atrás da cabeça dele.", "ka": "Puxe o antebraço para trás enquanto empurra levemente a nuca de Uke para frente."}, {"g": "shime", "i": 5, "k": "送襟絞", "n": "Okuri-eri-jime", "v": "https://www.youtube.com/watch?v=EiqyoVcIAi8", "ku": "Por trás de Uke, desequilibre-o para trás e para o lado.", "ts": "Passe o braço direito por cima do ombro segurando a gola esquerda bem fundo; com a mão esquerda por baixo da axila, segure a gola direita.", "ka": "Puxe a gola superior para o lado e a inferior para baixo, deslizando a lapela contra o pescoço."}, {"g": "shime", "i": 6, "k": "片羽絞", "n": "Kataha-jime", "v": "https://www.youtube.com/watch?v=yaTGgRjnwB8", "ku": "Por trás de Uke, controle seu ombro e pescoço.", "ts": "Passe a mão direita pela frente do pescoço segurando a gola esquerda; passe o braço esquerdo por baixo da axila levantando o braço de Uke e apoiando a mão atrás da nuca.", "ka": "Pressione a nuca para frente enquanto traciona a gola com a mão direita."}, {"g": "shime", "i": 7, "k": "片手絞", "n": "Katate-jime", "v": "https://www.youtube.com/watch?v=cHeIs-fSqwE", "ku": "Pela lateral de Uke, prenda o braço próximo dele.", "ts": "Segure a gola oposta de Uke por trás do pescoço e passe o antebraço livre pela frente da garganta.", "ka": "Pressione o antebraço contra o pescoço enquanto puxa a gola para cima."}, {"g": "shime", "i": 8, "k": "両手絞", "n": "Ryote-jime", "v": "https://www.youtube.com/watch?v=-RHC4V7TQiY", "ku": "Com Uke à frente ou por baixo, mantenha o controle dos ombros.", "ts": "Segure ambas as golas sem cruzar os braços (quatro dedos por fora, polegares por dentro atrás do pescoço).", "ka": "Encoste as bordas dos punhos nas laterais do pescoço e empurre para frente abrindo os cotovelos."}, {"g": "shime", "i": 9, "k": "袖車絞", "n": "Sode-guruma-jime", "v": "https://www.youtube.com/watch?v=E3nvQzClcAU", "ku": "Controle a cabeça de Uke pela frente ou pelas costas.", "ts": "Passe um braço por trás do pescoço segurando a própria manga oposta e passe o outro antebraço pela frente do pescoço segurando a outra manga.", "ka": "Estenda os braços em tesoura comprimindo o pescoço entre os dois antebraços."}, {"g": "shime", "i": 10, "k": "突込絞", "n": "Tsukkomi-jime", "v": "https://www.youtube.com/watch?v=dKKpnD3eLcY", "ku": "Com Uke de costas no tatame, aproxime o tronco.", "ts": "Segure a gola direita com a mão esquerda (polegar por dentro) e a gola esquerda abaixo com a mão direita.", "ka": "Empurre o punho superior diretamente contra o pescoço enquanto puxa a gola inferior para baixo."}, {"g": "shime", "i": 11, "k": "三角絞", "n": "Sankaku-jime", "v": "https://www.youtube.com/watch?v=lq1CUBRAm7s", "ku": "De costas no tatame (guarda), empurre um braço de Uke para dentro e puxe o outro para fora.", "ts": "Passe uma perna por cima do ombro/pescoço de Uke e trave o tornozelo atrás do joelho da outra perna formando um triângulo.", "ka": "Cruze o braço preso de Uke contra o peito, puxe a cabeça dele para baixo e aperte os joelhos."}, {"g": "shime", "i": 12, "k": "胴絞", "n": "Do-jime", "v": "https://www.youtube.com/watch?v=D_0fFcoIbvY", "ku": "⚠ Técnica proibida em competições modernas (aperto de tronco com as pernas).", "ts": "De costas no solo, envolva o tronco/costelas de Uke com ambas as pernas cruzando os tornozelos.", "ka": "Estenda as pernas comprimindo o abdômen/tórax de Uke."}, {"g": "kansetsu", "i": 1, "k": "腕緘", "n": "Ude-garami", "v": "https://www.youtube.com/watch?v=AIlTvZb4RlE", "ku": "Com Uke de costas, isole seu braço dobrado em 'L' no tatame.", "ts": "Segure o punho de Uke com uma mão, passe o outro braço por baixo do cotovelo dele e segure seu próprio punho (figura quatro).", "ka": "Mantenha o cotovelo de Uke colado ao tatame e deslize o punho dele para baixo erguendo levemente o cotovelo."}, {"g": "kansetsu", "i": 2, "k": "腕挫十字固", "n": "Ude-hishigi-juji-gatame", "v": "https://www.youtube.com/watch?v=OWgSOlCuMXw", "ku": "Isole e estenda o braço direito de Uke segurando seu punho com o polegar dele apontando para cima.", "ts": "Passe uma perna sobre o peito e a outra sobre o rosto/pescoço de Uke, encaixando o quadril bem próximo ao ombro dele.", "ka": "Aperte os joelhos, puxe o punho de Uke contra o seu peito e eleve suavemente o quadril até a desistência."}, {"g": "kansetsu", "i": 3, "k": "腕挫腕固", "n": "Ude-hishigi-ude-gatame", "v": "https://www.youtube.com/watch?v=SBf0aTma1VI", "ku": "Prenda o braço estendido de Uke entre o seu pescoço e o ombro.", "ts": "Apoie ambas as mãos sobre a parte posterior do cotovelo estendido de Uke.", "ka": "Pressione o cotovelo para baixo enquanto mantém o punho preso junto ao seu ombro."}, {"g": "kansetsu", "i": 4, "k": "腕挫膝固", "n": "Ude-hishigi-hiza-gatame", "v": "https://www.youtube.com/watch?v=H2HtAJdiJcE", "ku": "Controle o braço de Uke puxando-o contra seu tronco.", "ts": "Prenda a mão/punho de Uke sob sua axila e posicione seu joelho sobre a articulação do cotovelo dele.", "ka": "Pressione o joelho contra o cotovelo enquanto ergue o punho preso."}, {"g": "kansetsu", "i": 5, "k": "腕挫腋固", "n": "Ude-hishigi-waki-gatame", "v": "https://www.youtube.com/watch?v=8F5p1zuJRG0", "ku": "Controle o punho de Uke girando seu polegar para baixo/fora.", "ts": "Prenda o braço estendido de Uke firmemente sob sua axila.", "ka": "Gire o tronco e pressione o cotovelo dele contra a lateral do seu corpo."}, {"g": "kansetsu", "i": 6, "k": "腕挫腹固", "n": "Ude-hishigi-hara-gatame", "v": "https://www.youtube.com/watch?v=ZzEycg8R_9M", "ku": "Com Uke apoiado de quatro no solo, isole um de seus braços.", "ts": "Prenda o punho de Uke sob sua axila e apoie seu abdômen/quadril sobre o cotovelo estendido dele.", "ka": "Abaixe o abdômen pressionando o cotovelo enquanto mantém o punho erguido."}, {"g": "kansetsu", "i": 7, "k": "腕挫脚固", "n": "Ude-hishigi-ashi-gatame", "v": "https://www.youtube.com/watch?v=ClY7g_pX-4s", "ku": "Deitado lateralmente, isole o braço estendido de Uke.", "ts": "Passe uma perna por cima do pescoço/ombro e apoie a outra perna sob/sobre o cotovelo de Uke.", "ka": "Estenda as pernas em tesoura aplicando pressão no cotovelo."}, {"g": "kansetsu", "i": 8, "k": "腕挫手固", "n": "Ude-hishigi-te-gatame", "v": "https://www.youtube.com/watch?v=6DnvhY0tQVM", "ku": "Controle o braço estendido de Uke pela lateral.", "ts": "Segure a gola/ombro de Uke com uma mão passando por baixo do braço dele e apoie a outra mão sobre o cotovelo.", "ka": "Pressione o cotovelo para baixo com a mão enquanto ergue o braço por baixo."}, {"g": "kansetsu", "i": 9, "k": "腕挫三角固", "n": "Ude-hishigi-sankaku-gatame", "v": "https://www.youtube.com/watch?v=WefAmW4azhk", "ku": "A partir da posição de Sankaku-jime (triângulo com as pernas), isole o braço preso de Uke.", "ts": "Controle o punho de Uke com o polegar apontando para cima, mantendo o triângulo fechado sobre seu ombro.", "ka": "Puxe o punho contra o peito e eleve o quadril aplicando hiperextensão no cotovelo."}, {"g": "kansetsu", "i": 10, "k": "足緘", "n": "Ashi-garami", "v": "https://www.youtube.com/watch?v=BWWb0GoAtZw", "ku": "⚠ Técnica proibida em competições modernas (chave de perna/joelho) — apenas Kata.", "ts": "De costas no solo, enrole sua perna ao redor da perna de Uke apoiando o pé na virilha oposta dele.", "ka": "Estenda o quadril aplicando torção controlada no joelho de Uke."}];
+var EMBED = true;
+
+var EXPL = {
+"Seoi-nage": "Com pegada de manga e gola, Tori desequilibra Uke para frente. Gira entrando com os dois pés próximos aos dele, coloca o braço sob a axila de Uke e o carrega nas costas. Estende as pernas e projeta por cima do ombro, puxando a manga.",
+"Ippon-seoi-nage": "Tori segura a manga com uma mão e passa o outro braço por baixo da axila de Uke, prendendo o braço dele contra o próprio corpo. Gira entrando de costas, flexiona os joelhos, carrega Uke e o projeta por cima do ombro.",
+"Seoi-otoshi": "A entrada é a do Seoi-nage, mas Tori não levanta Uke: abaixa-se apoiando um ou os dois joelhos no tatame e puxa, fazendo Uke cair por cima do ombro.",
+"Tai-otoshi": "Tori desequilibra Uke para frente e para um dos cantos, gira e estica uma perna à frente das pernas dele, como uma barreira, sem varrer. Os braços puxam em arco por cima dessa perna e Uke cai.",
+"Kata-guruma": "Tori se abaixa, puxa um braço de Uke e encaixa a cabeça ao lado do corpo dele. Passa Uke pelos ombros, como uma roda, levanta e o projeta para frente girando, sem soltar o braço.",
+"Sukui-nage": "Com Uke desequilibrado, Tori entra de lado, passa um braço por trás ou sob as coxas dele e o outro nas costas. Levanta 'colhendo' o corpo de Uke e o projeta para o lado.",
+"Obi-otoshi": "Tori entra de lado e segura a faixa (obi) de Uke. Puxa-o para frente e para baixo, usando a faixa como ponto de controle, e o derruba pelo desequilíbrio.",
+"Uki-otoshi": "Tori puxa as mãos de Uke para o canto frontal em um movimento contínuo, avança e se abaixa sobre um joelho. Uke cai para frente pelo desequilíbrio, sem ser sustentado pelo quadril de Tori.",
+"Sumi-otoshi": "Tori combina a puxada de um braço com o empurrão do outro para tirar Uke do equilíbrio para o canto. Não há apoio do corpo de Uke nas costas ou no quadril: ele cai pelo desequilíbrio.",
+"Yama-arashi": "Variação em arco entre o Harai-goshi e o Hane-goshi. Tori puxa Uke para frente, gira para dentro e encaixa a perna na coxa dele, projetando por cima do quadril.",
+"Obi-tori-gaeshi": "Contragolpe de Te-waza. Quando Uke ataca por trás ou entra para um golpe, Tori segura a faixa dele e usa o impulso para projetá-lo por cima.",
+"Morote-gari": "Tori abaixa o corpo, entra com um joelho próximo e abraça as pernas de Uke na altura dos joelhos com os dois braços. Empurra com o ombro e derruba para trás. (Em competição, pegadas diretas nas pernas são restritas.)",
+"Kuchiki-taoshi": "Tori segura a perna de Uke com uma mão (por trás ou por dentro) e empurra o tronco com a outra. Uke cai como uma árvore cortada (kuchiki).",
+"Kibisu-gaeshi": "Quando Uke recua, Tori tira o calcanhar (kibisu) dele do chão, com o pé ou a mão, enquanto empurra o tronco para trás.",
+"Uchi-mata-sukashi": "Contragolpe ao Uchi-mata. Tori esquiva do ataque de Uke, desviando o corpo, e o projeta para frente aproveitando a perna que ele levantou.",
+"Ko-uchi-gaeshi": "Contragolpe ao Ko-uchi-gari. Quando Uke tenta o varrido interno, Tori levanta a perna, gira e o projeta.",
+"Uki-goshi": "Com pegada de gola e manga e desequilíbrio frontal, Tori passa o braço pela cintura de Uke e gira o quadril, colocando-o de lado contra o corpo. A projeção é por cima do quadril, com leve giro.",
+"O-goshi": "Com um braço envolvendo a cintura de Uke, Tori entra com os pés e o quadril abaixo do cinto dele e o puxa contra as costas. Estende as pernas e gira, projetando por cima do quadril.",
+"Koshi-guruma": "Tori passa o braço pelo pescoço de Uke e entra com o quadril como no O-goshi. Levanta Uke em uma 'roda' em torno do quadril e projeta com o braço do pescoço.",
+"Tsurikomi-goshi": "Tori puxa o braço de Uke para cima (tsuri) e levanta com a gola. Gira entrando com o quadril alto e projeta por cima do quadril.",
+"Sode-tsurikomi-goshi": "Como o Tsurikomi-goshi, mas a mão que sustenta segura a manga (sode) em vez da gola, puxando alto. Tori gira, carrega Uke no quadril e projeta por cima.",
+"Harai-goshi": "Tori puxa Uke para frente e gira entrando com o quadril. Varre a perna estendida pela parte de trás da coxa de Uke, enquanto o tronco o leva por cima do quadril.",
+"Tsuri-goshi": "Tori segura o cinto de Uke com um braço por cima e a manga com o outro. Entra abaixo do centro de gravidade dele e o levanta (tsuri), projetando por cima do quadril.",
+"Hane-goshi": "Tori entra com o quadril próximo e usa a perna para dobrar e 'saltar' para trás (hane), prendendo a parte interna da coxa de Uke. O tronco o leva por cima.",
+"Utsuri-goshi": "Tori levanta Uke pelo cinto e 'troca' (utsuri) a posição dele, colocando-o transversalmente contra o quadril. Projeta por cima, em geral aproveitando a resistência de Uke.",
+"Ushiro-goshi": "Contragolpe. Quando Uke tenta um golpe de quadril, Tori o pega por trás, levanta e projeta por cima do próprio quadril.",
+"De-ashi-harai": "Quando Uke avança, Tori varre o pé que está chegando ao tatame, no instante do apoio, com a sola do pé. As mãos puxam para o lado da varrida.",
+"Hiza-guruma": "Tori puxa Uke para frente e para o lado, coloca a sola do pé na articulação do joelho dele (sem pressionar) e gira. A perna de Uke funciona como eixo de uma roda.",
+"Sasae-tsurikomi-ashi": "Tori levanta o ombro de Uke com gola e manga e apoia a sola do pé na canela ou no tornozelo dele. O pé funciona como suporte (sasae) que impede o passo, e o giro derruba Uke.",
+"O-soto-gari": "Tori desequilibra Uke para trás e para o lado, avançando com o pé próximo ao dele. Com a outra perna, ceifa a perna de apoio de Uke de fora para trás, empurrando com o tronco e puxando com a mão.",
+"O-uchi-gari": "Tori desequilibra Uke para trás na diagonal e entra próximo. Ceifa a perna de Uke por dentro com um movimento circular, empurrando o tronco para o canto.",
+"Ko-soto-gari": "Tori desequilibra Uke para trás sobre o calcanhar e varre o calcanhar dele com um movimento curto, de fora para dentro, empurrando o ombro para trás.",
+"Ko-uchi-gari": "Tori desequilibra Uke para o calcanhar e empurra o calcanhar dele por dentro com a sola do pé, em movimento curto, empurrando o ombro para trás.",
+"Okuri-ashi-harai": "Quando Uke se desloca em passos laterais, Tori varre os dois pés juntos com a sola do pé. As mãos puxam gola e manga na direção da varrida.",
+"Uchi-mata": "Tori desequilibra Uke para frente e para o lado, entra com o quadril e varre a perna de Uke por dentro das coxas, em movimento ascendente. O tronco gira e projeta por cima.",
+"Ko-soto-gake": "Tori engancha com o pé o calcanhar de Uke, por fora, e empurra o tronco dele para trás, derrubando-o.",
+"Ashi-guruma": "Tori estica a perna à frente da perna de Uke, na altura da canela ou do joelho, como eixo. Gira o corpo e projeta Uke em círculo, puxando o braço.",
+"Harai-tsurikomi-ashi": "Tori levanta o ombro de Uke com a manga e varre com a sola do pé o pé de apoio dele, no instante em que pisa. A varrida é explosiva, junto do giro do corpo.",
+"O-guruma": "Tori puxa Uke para frente e estende a perna ao longo da coxa dele, como alavanca. Gira projetando em uma roda grande, com o braço do pescoço ou da gola.",
+"O-soto-guruma": "Parecido com o O-soto-gari, mas a perna estendida mantém contato com a perna de Uke, como alavanca (roda grande por fora). Tori empurra o tronco para trás.",
+"O-soto-otoshi": "Tori inclina Uke para trás na diagonal e bloqueia a perna dele por trás. Em vez de ceifar, 'derruba' (otoshi) com o tronco empurrando.",
+"Tsubame-gaeshi": "Contragolpe ao De-ashi-harai. Quando Uke tenta varrer, Tori levanta o pé e deixa a varrida passar, varrendo de volta a perna de apoio dele.",
+"O-soto-gaeshi": "Contragolpe ao O-soto-gari. Quando Uke ataca, Tori resiste, gira e aproveita a perna dele para projetá-lo.",
+"O-uchi-gaeshi": "Contragolpe ao O-uchi-gari. Tori resiste ao ceife e inverte o movimento, projetando Uke.",
+"Hane-goshi-gaeshi": "Contragolpe ao Hane-goshi. Quando Uke entra, Tori desvia o quadril e projeta aproveitando a perna levantada dele.",
+"Harai-goshi-gaeshi": "Contragolpe ao Harai-goshi. Tori bloqueia o quadril de Uke e usa a perna varrida dele para virá-lo.",
+"Uchi-mata-gaeshi": "Contragolpe ao Uchi-mata. Quando Uke levanta a perna, Tori desvia, segura a perna de apoio e o projeta.",
+"Tomoe-nage": "Tori puxa Uke para frente com gola e manga, deita de costas e coloca o pé no abdome ou na região do quadril dele. Estende a perna e lança Uke por cima da cabeça.",
+"Sumi-gaeshi": "Tori entra com um pé ao lado do pé de Uke e cai para o lado. Engancha a coxa interna dele com o pé e o lança por cima, rolando.",
+"Hikikomi-gaeshi": "Tori puxa Uke contra o próprio corpo, caindo para trás, e o gira por cima de si com as pernas.",
+"Tawara-gaeshi": "Quando Uke está curvado, Tori o abraça pela cintura por trás ou pela frente e se deixa cair para trás, rolando-o por cima como um saco de arroz (tawara).",
+"Ura-nage": "Tori abraça Uke pela cintura, arqueia o corpo e o projeta para trás, por cima de si.",
+"Yoko-otoshi": "Quando Uke avança, Tori se deixa cair para o lado, colocando a perna estendida à frente dos pés de Uke, e o puxa por cima do corpo.",
+"Tani-otoshi": "Tori engancha a perna de Uke por trás e se deixa cair para trás e para o lado, derrubando-o sobre si.",
+"Hane-makikomi": "Variação do Hane-goshi com 'enrolar' (makikomi). Tori puxa o braço de Uke, prende-o com o corpo e a perna e cai junto com ele.",
+"Soto-makikomi": "Tori gira de costas sob o braço de Uke e cai para frente. Uke é enrolado por cima das costas, pelo lado de fora.",
+"Uchi-makikomi": "Tori gira para dentro, enrolando Uke pelo lado de dentro, e cai junto com ele.",
+"Uki-waza": "Tori se deixa cair de lado, sacrificando-se, e usa a perna estendida para desequilibrar Uke de forma flutuante.",
+"Yoko-wakare": "Tori entra sob Uke e cai de lado, lançando-o por cima.",
+"Yoko-guruma": "Tori passa sob Uke e cai de lado, girando-o como uma roda.",
+"Yoko-gake": "Tori estende a perna lateral, coloca o pé no tornozelo de Uke e cai de lado, derrubando-o.",
+"Daki-wakare": "Tori envolve a cintura de Uke e cai de lado, lançando-o por cima.",
+"O-soto-makikomi": "Versão com 'enrolar' do O-soto-gari. Tori ceifa e, em vez de ficar de pé, gira e cai com Uke.",
+"Uchi-mata-makikomi": "Versão com 'enrolar' do Uchi-mata. Tori entra e varre por dentro, gira e cai junto com Uke.",
+"Harai-makikomi": "Versão com 'enrolar' do Harai-goshi. Tori varre e gira, caindo junto com Uke.",
+"Ko-uchi-makikomi": "Versão com 'enrolar' do Ko-uchi-gari. Tori varre por dentro, gira e cai com Uke.",
+"Kani-basami": "Tori salta, prende as pernas de Uke como uma tesoura (uma perna na frente, outra atrás) e cai, derrubando-o. É proibido em competição pelo risco ao joelho.",
+"Kawazu-gake": "Tori enrola a perna na de Uke por trás e cai, girando-o. É proibido em competição pelo risco ao joelho.",
+"Kesa-gatame": "Tori fica ao lado de Uke, prende o braço dele sob a axila e passa o outro braço em volta do pescoço, mantendo o quadril baixo e as pernas abertas para equilíbrio.",
+"Kuzure-kesa-gatame": "Variação do Kesa-gatame. O controle da cabeça e do braço de Uke muda de pegada, mantendo a posição lateral.",
+"Ushiro-kesa-gatame": "Variante em que Tori fica voltado para os pés de Uke, controlando a cabeça e o braço dele.",
+"Kata-gatame": "Tori prende o braço de Uke ao lado da cabeça dele com o ombro e comprime o pescoço, mantendo a cabeça controlada.",
+"Kami-shiho-gatame": "Tori fica voltado para o tronco de Uke, com o peito sobre o dele e os braços sob os ombros, segurando a faixa. As pernas ficam abertas.",
+"Kuzure-kami-shiho-gatame": "Variação do Kami-shiho-gatame, com os braços de Tori mudando de pegada, mantendo o controle por cima do tronco de Uke.",
+"Yoko-shiho-gatame": "Tori fica perpendicular a Uke, com o peito sobre o dele. Uma mão passa sob o pescoço, segurando a gola, e a outra segura a faixa ou a calça entre as pernas.",
+"Tate-shiho-gatame": "Tori monta sobre Uke (montada), com os joelhos junto ao corpo dele, controlando os braços e a cabeça.",
+"Uki-gatame": "Controle com Tori por cima de Uke e o corpo mais livre. O braço trava o ombro e o braço de Uke, usando o peso do corpo.",
+"Ura-gatame": "Imobilização com Tori por cima, usando o peso do corpo para manter Uke de costas. Veja o vídeo para a posição exata das mãos.",
+"Nami-juji-jime": "Tori, de frente, cruza as mãos na gola de Uke e aperta os lados do pescoço, puxando os cotovelos.",
+"Gyaku-juji-jime": "Versão reversa do Nami-juji-jime, com a pegada invertida (palmas viradas em sentido oposto ao do Nami).",
+"Kata-juji-jime": "Meio cruzado: uma mão entra por dentro da gola e a outra por fora, apertando os lados do pescoço.",
+"Hadaka-jime": "Por trás, o braço de Tori envolve o pescoço de Uke (sem usar a gola) e comprime as artérias carótidas com o antebraço. A outra mão trava no antebraço.",
+"Okuri-eri-jime": "Por trás ou pelo lado, um braço passa sobre o ombro de Uke e segura a gola do lado oposto. A outra mão segura a gola do outro lado, e Tori aperta deslizando a gola.",
+"Kataha-jime": "Uma mão segura a gola e o outro braço passa por trás da cabeça de Uke, travando com o antebraço, e comprime um lado do pescoço.",
+"Katate-jime": "Estrangulamento com uma mão. Tori segura a gola de Uke e usa o antebraço, enquanto a outra mão controla a cabeça.",
+"Ryote-jime": "Estrangulamento com as duas mãos. Tori segura as golas de Uke com as duas mãos, cruzadas, e aperta com o corpo.",
+"Sode-guruma-jime": "Tori usa a manga (sode) e a gola em torção, como uma roda, sobre o pescoço de Uke.",
+"Tsukkomi-jime": "Tori 'enfia' (tsukkomi) a mão na gola de Uke e empurra o pescoço dele para a frente, controlando a cabeça.",
+"Sankaku-jime": "Triângulo. Tori envolve a cabeça e um braço de Uke com as pernas, em forma de triângulo, com uma perna sobre o pescoço e a outra travando. Aperta as coxas.",
+"Do-jime": "Tori prende o tronco de Uke com as pernas, em tesoura, comprimindo costelas e abdome. É proibido em competição.",
+"Ude-garami": "Com as duas mãos, Tori segura o pulso de Uke e trava o braço dobrado em figura de quatro, girando o antebraço para trás.",
+"Ude-hishigi-juji-gatame": "Tori fica com o braço de Uke entre as coxas e o quadril sob o cotovelo dele. Estende o quadril para forçar o cotovelo contra a articulação.",
+"Ude-hishigi-ude-gatame": "Tori usa o antebraço como alavanca sobre o cotovelo de Uke, travando ou empurrando o braço contra o próprio corpo.",
+"Ude-hishigi-hiza-gatame": "Tori usa o joelho como alavanca contra o cotovelo de Uke, puxando o pulso.",
+"Ude-hishigi-waki-gatame": "Tori prende o braço de Uke sob a axila e força o cotovelo para baixo, com o tronco inclinado.",
+"Ude-hishigi-hara-gatame": "Tori usa o abdome (hara) como ponto de apoio para forçar o cotovelo de Uke, enquanto puxa o braço.",
+"Ude-hishigi-ashi-gatame": "Tori usa a perna como alavanca para forçar o cotovelo de Uke.",
+"Ude-hishigi-te-gatame": "Tori usa a mão como alavanca para forçar o cotovelo de Uke.",
+"Ude-hishigi-sankaku-gatame": "Chave de braço triangular. Tori fecha as pernas em triângulo e trava o braço de Uke.",
+"Ashi-garami": "Tori enrola a perna de Uke com as próprias pernas e braços, e gira o pé, aplicando pressão ao joelho ou ao tornozelo. É restrito em competição."
+};
+
+var GOKYO = [
+  ["De-ashi-harai","Hiza-guruma","Sasae-tsurikomi-ashi","Uki-goshi","O-soto-gari","O-goshi","O-uchi-gari","Seoi-nage"],
+  ["Ko-soto-gari","Ko-uchi-gari","Koshi-guruma","Tsurikomi-goshi","Okuri-ashi-harai","Tai-otoshi","Harai-goshi","Uchi-mata"],
+  ["Ko-soto-gake","Tsuri-goshi","Yoko-otoshi","Ashi-guruma","Hane-goshi","Harai-tsurikomi-ashi","Tomoe-nage","Kata-guruma"],
+  ["Sumi-gaeshi","Tani-otoshi","Hane-makikomi","Sukui-nage","Utsuri-goshi","O-guruma","Soto-makikomi","Uki-otoshi"],
+  ["O-soto-guruma","Uki-waza","Yoko-wakare","Yoko-guruma","Ushiro-goshi","Ura-nage","Sumi-otoshi","Yoko-gake"]
+];
+var NAGE_KATA = [
+  {g:"Te-waza", jp:"手技", items:["Uki-otoshi","Seoi-nage","Kata-guruma"]},
+  {g:"Koshi-waza", jp:"腰技", items:["Uki-goshi","Harai-goshi","Tsurikomi-goshi"]},
+  {g:"Ashi-waza", jp:"足技", items:["Okuri-ashi-harai","Sasae-tsurikomi-ashi","Uchi-mata"]},
+  {g:"Ma-sutemi-waza", jp:"真捨身技", items:["Tomoe-nage","Ura-nage","Sumi-gaeshi"]},
+  {g:"Yoko-sutemi-waza", jp:"横捨身技", items:["Yoko-gake","Yoko-guruma","Uki-waza"]}
+];
+var OSAE_START = ["Kesa-gatame","Kata-gatame","Kami-shiho-gatame","Yoko-shiho-gatame","Kuzure-kami-shiho-gatame"];
+var KANSETSU_ELBOW = ["Ude-garami","Ude-hishigi-juji-gatame","Ude-hishigi-ude-gatame","Ude-hishigi-hiza-gatame","Ude-hishigi-waki-gatame","Ude-hishigi-hara-gatame","Ude-hishigi-ashi-gatame","Ude-hishigi-te-gatame","Ude-hishigi-sankaku-gatame"];
+
+var BELTS=[
+  {k:"11º / 10º Kyū",name:"Cinza",css:"#9a9a9a",
+   theory:["Significado de Judô ('Caminho Suave')","Criador: Mestre Jigoro Kano (1882)","Saudação em pé (Ritsurei) e ajoelhado (Zarei)","Como amarrar a faixa (Obi) e dobrar o Judogi"],
+   fundamentos:["Posturas: Seiza, Agura, Shizentai e Jigotai","Ukemis (sentado e em pé): Ushiro, Yoko, Mae e Zempō-kaiten-ukemi","Contagem de 1 a 10 e vocabulário básico do dojô"],
+   techs:["O-soto-gari","O-uchi-gari","Ko-uchi-gari","Koshi-guruma","Kesa-gatame","Yoko-shiho-gatame"]},
+  {k:"9º / 8º Kyū",name:"Azul",css:"#2f6fd1",
+   theory:["Os 2 princípios: Seiryoku Zen'yo e Jita Kyoei","As 3 fases do golpe: Kuzushi, Tsukuri e Kake","Papéis de Tori (ataca) e Uke (recebe)","História da chegada do Judô ao Brasil (1908 e Conde Koma em 1914)"],
+   fundamentos:["Rolamento frontal dinâmico (Zempō-kaiten-ukemi)","Pegada clássica (Kumi-kata)","Saídas básicas de imobilização (Fusegi)"],
+   techs:["Ippon-seoi-nage","De-ashi-harai","Hiza-guruma","O-goshi","Kuzure-kesa-gatame","Kami-shiho-gatame"]},
+  {k:"7º / 6º Kyū",name:"Amarela",css:"#f0c419",
+   theory:["Divisão do Judô: Nage-waza (projeção) e Katame-waza (solo)","Subdivisões: Te-waza, Koshi-waza, Ashi-waza","Comandos básicos: Hajime, Matte, Sore-made, Osaekomi, Toketa"],
+   fundamentos:["Sequências simples de ataque (Renraku-waza)","Defesas e esquivas básicas","Transição rápida da queda para imobilização"],
+   techs:["Seoi-nage","Tai-otoshi","Sasae-tsurikomi-ashi","Ko-soto-gari","Harai-goshi","Tate-shiho-gatame","Kata-gatame"]},
+  {k:"5º Kyū",name:"Laranja",css:"#f08a1c",
+   theory:["Pontuação oficial: Ippon, Waza-ari e penalidades (Shido)","Diferença entre Gari (ceifar), Harai (varrer) e Guruma (roda)","Noções de Sutemi-waza (técnicas de sacrifício)"],
+   fundamentos:["Combinações frente-trás (ex: O-uchi-gari + Seoi-nage)","Contra-golpes iniciais (Kaeshi-waza)","Passagens de guarda no Ne-waza"],
+   techs:["Okuri-ashi-harai","Uchi-mata","Tsurikomi-goshi","Tomoe-nage","Kuzure-kami-shiho-gatame","Ushiro-kesa-gatame"]},
+  {k:"4º Kyū",name:"Verde",css:"#2f9e55",
+   theory:["Introdução ao Shime-waza e Kansetsu-waza (conforme faixa etária)","Regras de segurança no solo (Maitta / bater 2 vezes)","Estrutura do Nage-no-kata (1ª e 2ª séries)"],
+   fundamentos:["Contra-ataques eficientes (Tsubame-gaeshi, O-soto-gaeshi)","Domínio de ataques para ambos os lados (Migi e Hidari)"],
+   techs:["Sode-tsurikomi-goshi","Ashi-guruma","Tani-otoshi","Hadaka-jime","Nami-juji-jime","Ude-hishigi-juji-gatame","Ude-garami"]},
+  {k:"3º / 2º Kyū",name:"Roxa",css:"#7b3fa8",
+   theory:["Estudo aprofundado das 5 séries do Gokyo-no-waza","Nage-no-kata: Te-waza, Koshi-waza e Ashi-waza","Regras de arbitragem e faltas graves (Hansoku-make)"],
+   fundamentos:["Encadeamentos complexos de Tachi-waza para Ne-waza","Defesas e saídas de chaves e estrangulamentos"],
+   techs:["Kata-guruma","Hane-goshi","Sumi-gaeshi","Soto-makikomi","Okuri-eri-jime","Kataha-jime","Ude-hishigi-ude-gatame"]},
+  {k:"1º Kyū",name:"Marrom",css:"#7a4a26",
+   theory:["Domínio do Nage-no-kata preparatório para o Shodan (1º Dan)","Classificação completa das 100 técnicas do Kodokan","História do Judô no Brasil e no mundo"],
+   fundamentos:["Tokui-waza (técnica favorita) com variações de pegada e direção","Domínio técnico em Randori e arbitragens práticas"],
+   techs:["Uki-otoshi","Sumi-otoshi","Ura-nage","Yoko-gake","Sankaku-jime","Sode-guruma-jime","Ude-hishigi-waki-gatame"]}
+];
+
+var TIMELINE = [
+ {y:"1860", t:"Nasce Jigoro Kano", p:"Kano nasce em 28 de outubro, em Mikage (hoje parte de Kobe). Franzino, procura o jujutsu para se fortalecer e se defender."},
+ {y:"1877 a 1881", t:"Estudo do jujutsu", p:"Já na universidade, em Tóquio, Kano estuda escolas tradicionais de jujutsu, principalmente a Tenjin Shin'yo-ryu e a Kito-ryu. Escolhe o que há de melhor em cada uma e passa a reorganizar o ensino."},
+ {y:"1882", t:"Fundação do Kodokan", p:"Kano abre o Kodokan no templo Eisho-ji, em Tóquio, com poucos alunos. 'Judô' significa 'caminho da suavidade' e Kodokan, 'lugar para estudar o caminho'. A ideia era um método de treino físico, mental e moral, não só de luta."},
+ {y:"1883", t:"Graus e faixas", p:"Kano cria o sistema de graus: kyu para iniciantes e dan para avançados. Os primeiros faixas-pretas (shodan) foram dados em 1883. As faixas coloridas dos kyu surgiram depois, e na Europa foram popularizadas por Mikinosuke Kawaishi nos anos 1930."},
+ {y:"1886", t:"Torneio da polícia de Tóquio", p:"Judocas do Kodokan enfrentam escolas de jujutsu em um torneio da polícia de Tóquio e vencem a maioria dos combates. O resultado consolida o judô como método de ensino oficial."},
+ {y:"1895 e 1920", t:"Gokyo no Waza", p:"O Kodokan organiza as técnicas de projeção em cinco grupos (Gokyo). A lista é revisada em 1920 e hoje reúne 40 técnicas. É a base dos exames de faixa."},
+ {y:"1909", t:"Kano no Comitê Olímpico", p:"Kano se torna o primeiro asiático membro do Comitê Olímpico Internacional. Defendia o judô como educação, e o esporte como parte dela."},
+ {y:"1938", t:"Morte de Kano", p:"Kano morre em 4 de maio de 1938, a bordo de um navio, na volta de uma sessão do COI no Cairo."},
+ {y:"1951", t:"Federação Internacional", p:"É fundada a Federação Internacional de Judô (IJF), que passa a organizar o judô de competição no mundo."},
+ {y:"1964", t:"Judô nas Olimpíadas", p:"O judô estreia como esporte olímpico em Tóquio, só para homens. Volta nos Jogos de 1972, em Munique. O judô feminino é esporte demonstrativo em 1988 e oficial em Barcelona, 1992."},
+ {y:"1908 e 1914", t:"O judô chega ao Brasil", p:"A imigração japonesa começa em 1908. Em 1914, o mestre Mitsuyo Maeda, aluno de Kano, chega ao Brasil e se fixa em Belém, onde ensina e ajuda a espalhar a luta."},
+ {y:"1972 a 2024", t:"Brasil no pódio olímpico", p:"A primeira medalha do judô brasileiro foi o bronze de Chiaki Ishii, em Munique, 1972. O primeiro ouro foi de Aurélio Miguel, em Seul, 1988 (até 95 kg). Depois vieram Rogério Sampaio (Barcelona, 1992, até 65 kg), Sarah Menezes (Londres, 2012, até 48 kg), Rafaela Silva (Rio, 2016, até 57 kg) e Beatriz Souza (Paris, 2024, acima de 78 kg)."}
+];
+var PRINCIPLES = [
+ {t:"Seiryoku zen'yo", jp:"精力善用", d:"Máxima eficiência: usar a energia do corpo e da mente do melhor modo possível. No treino, é a técnica correta com o mínimo de esforço."},
+ {t:"Jita kyoei", jp:"自他共栄", d:"Bem-estar e benefício mútuos. Ninguém evolui sozinho: o parceiro de treino é quem permite a sua evolução, e vice-versa."},
+ {t:"Ju yoku go o seisu", jp:"柔能く剛を制す", d:"A flexibilidade vence a força. Ceder para vencer: em vez de resistir ao ataque, desvie ou use a força do adversário."}
+];
+var VALUES = [
+ ["Cortesia","Ser educado e respeitar o próximo."],["Coragem","Enfrentar o difícil com determinação."],["Sinceridade","Expressar-se com franqueza."],["Honra","Agir com integridade."],["Modéstia","Não se gabar e falar com simplicidade."],["Respeito","Valorizar o outro, dentro e fora do tatame."],["Autocontrole","Dominar o próprio comportamento."],["Amizade","Construir laços com os parceiros de treino."]
+];
+var KATAS = [
+ ["Nage-no-kata","Forma das projeções: 15 técnicas, em 5 grupos de 3."],["Katame-no-kata","Forma do trabalho de solo: imobilizações, estrangulamentos e chaves."],["Ju-no-kata","Forma da suavidade: movimentos lentos que ensinam fluidez."],["Kime-no-kata","Forma da decisão: defesa pessoal."],["Kodokan Goshin-jutsu","Forma de defesa pessoal moderna."],["Itsutsu-no-kata","Forma dos cinco princípios."],["Koshiki-no-kata","Forma antiga, preservada das escolas tradicionais."],["Seiryoku-zen'yo kokumin-taiiku","Forma de exercícios físicos de Kano."]
+];
+var ETIQUETA = [
+ "Cumprimentar (rei) ao entrar e ao sair do tatame e do dojo.","Tirar o chinelo antes de pisar no tatame; não pisar no tatame de meia ou descalço depois de usar o banheiro.","Chegar antes do horário e estar pronto quando a aula começar.","Manter unhas cortadas, judogi limpo e sem joias, para não machucar o parceiro.","Pedir permissão ao sensei para sair do tatame ou chegar atrasado.","Ficar em silêncio quando o sensei explicar.","Cumprimentar o parceiro antes e depois de cada treino.","Comunicar qualquer lesão ou desconforto."
+];
+
+var VOCAB = [
+ ["Dojo","道場","Lugar de treino (literalmente, 'lugar do caminho').","Dojo e pessoas"],["Tatami","畳","Piso de treino.","Dojo e pessoas"],["Judogi","柔道着","Uniforme de judô.","Dojo e pessoas"],["Uwagi","上衣","Casaco do judogi.","Dojo e pessoas"],["Shitabaki","下穿き","Calça do judogi.","Dojo e pessoas"],["Obi","帯","Faixa.","Dojo e pessoas"],["Sensei","先生","Professor, mestre.","Dojo e pessoas"],["Senpai","先輩","Aluno mais experiente.","Dojo e pessoas"],["Kohai","後輩","Aluno com menos tempo de prática.","Dojo e pessoas"],["Judoca","柔道家","Praticante de judô.","Dojo e pessoas"],["Tori","取り","Quem aplica a técnica.","Dojo e pessoas"],["Uke","受け","Quem recebe a técnica.","Dojo e pessoas"],["Kyu","級","Grau das faixas coloridas.","Dojo e pessoas"],["Dan","段","Grau da faixa preta.","Dojo e pessoas"],
+ ["Rei","礼","Cumprimento, reverência.","Cumprimentos e comandos"],["Ritsu-rei","立礼","Cumprimento em pé.","Cumprimentos e comandos"],["Za-rei","座礼","Cumprimento ajoelhado.","Cumprimentos e comandos"],["Seiza","正座","Sentar-se ajoelhado.","Cumprimentos e comandos"],["Kiritsu","起立","Levantar.","Cumprimentos e comandos"],["Kiotsuke","気をつけ","Atenção.","Cumprimentos e comandos"],["Otagai ni rei","お互いに礼","Cumprimento mútuo, entre os parceiros.","Cumprimentos e comandos"],["Sensei ni rei","先生に礼","Cumprimento ao professor.","Cumprimentos e comandos"],["Onegaishimasu","お願いします","'Por favor' ou 'peço sua colaboração', dito ao começar o treino com o parceiro.","Cumprimentos e comandos"],["Arigato gozaimashita","ありがとうございました","'Muito obrigado', dito ao terminar.","Cumprimentos e comandos"],["Yoi","用意","Preparar.","Cumprimentos e comandos"],
+ ["Hajime","始め","Comece.","Arbitragem"],["Matte","待て","Pare, espere.","Arbitragem"],["Sore-made","それまで","Fim do combate.","Arbitragem"],["Ippon","一本","Ponto completo, que encerra o combate.","Arbitragem"],["Waza-ari","技あり","Quase ippon: meio ponto.","Arbitragem"],["Osaekomi","抑込み","Começou a imobilização.","Arbitragem"],["Toketa","解けた","A imobilização foi desfeita.","Arbitragem"],["Shido","指導","Penalidade, advertência.","Arbitragem"],["Hansoku-make","反則負け","Desqualificação.","Arbitragem"],["Maitta","参った","'Eu me rendo': sinal de desistência (bater a mão duas vezes).","Arbitragem"],["Sono-mama","そのまま","Não se mexam, fiquem como estão.","Arbitragem"],["Yoshi","よし","Continuem.","Arbitragem"],["Hantei","判定","Decisão dos árbitros.","Arbitragem"],
+ ["Randori","乱取り","Treino livre, com aplicação de técnicas contra um parceiro.","Treino"],["Uchikomi","打ち込み","Repetição da entrada do golpe, sem projetar.","Treino"],["Nagekomi","投げ込み","Repetição do golpe com projeção.","Treino"],["Kata","形","Forma, sequência de movimentos pré-combinada.","Treino"],["Shiai","試合","Competição.","Treino"],["Ukemi","受身","Técnica de queda.","Treino"],["Ushiro-ukemi","後ろ受身","Queda para trás.","Treino"],["Yoko-ukemi","横受身","Queda para o lado.","Treino"],["Mae-ukemi","前受身","Queda para frente.","Treino"],["Zempo-kaiten-ukemi","前方回転受身","Queda para frente com rolamento (também chamada de Maemawari-ukemi).","Treino"],["Taisabaki","体捌き","Movimentação do corpo, giro e esquiva.","Treino"],["Kumi-kata","組み方","Forma de pegar a gola e a manga do adversário.","Treino"],["Kuzushi","崩し","Desequilíbrio do adversário.","Treino"],["Tsukuri","作り","Preparação e entrada na técnica.","Treino"],["Kake","掛け","Execução, momento da projeção.","Treino"],["Shizentai","自然体","Postura natural, em pé.","Treino"],["Jigotai","自護体","Postura defensiva, mais baixa.","Treino"],["Ayumi-ashi","歩み足","Passo normal, um pé após o outro.","Treino"],["Tsugi-ashi","継ぎ足","Passo em que um pé segue o outro sem cruzar.","Treino"],["Fusegi","防ぎ","Defesa.","Treino"],
+ ["Nage-waza","投技","Técnicas de projeção.","Técnicas"],["Tachi-waza","立技","Técnicas em pé.","Técnicas"],["Katame-waza","固技","Técnicas de solo (imobilização, estrangulamento, chave).","Técnicas"],["Ne-waza","寝技","Luta no chão.","Técnicas"],["Sutemi-waza","捨身技","Técnicas de sacrifício (Tori cai junto).","Técnicas"],["Renraku-waza","連絡技","Combinação de ataques em sequência.","Técnicas"],["Kaeshi-waza","返技","Contragolpes.","Técnicas"],["Gokyo no Waza","五教の技","As 40 projeções do Kodokan, em cinco grupos.","Técnicas"],["Virada","","No ne-waza, passar do estado de baixo para o de cima, controlando o adversário.","Técnicas"],
+ ["Judô","柔道","'Caminho da suavidade'.","Princípios"],["Kodokan","講道館","Instituto fundado por Jigoro Kano, em 1882.","Princípios"],["Seiryoku zen'yo","精力善用","Máxima eficiência.","Princípios"],["Jita kyoei","自他共栄","Bem-estar e benefício mútuos.","Princípios"],["Ju yoku go o seisu","柔能く剛を制す","A flexibilidade vence a força.","Princípios"],
+ ["Mae","前","Frente.","Direções e corpo"],["Ushiro","後ろ","Trás.","Direções e corpo"],["Yoko","横","Lado.","Direções e corpo"],["Migi","右","Direita.","Direções e corpo"],["Hidari","左","Esquerda.","Direções e corpo"],["Ue","上","Cima.","Direções e corpo"],["Shita","下","Baixo.","Direções e corpo"],["Uchi","内","Dentro.","Direções e corpo"],["Soto","外","Fora.","Direções e corpo"],["Te","手","Mão.","Direções e corpo"],["Ude","腕","Braço.","Direções e corpo"],["Ashi","足","Pé, perna.","Direções e corpo"],["Hiza","膝","Joelho.","Direções e corpo"],["Koshi","腰","Quadril.","Direções e corpo"],["Kata","肩","Ombro.","Direções e corpo"],["Kubi","首","Pescoço.","Direções e corpo"]
+];
+var SUFFIXES = [
+ ["-nage","投","projeção, arremesso"],["-gari","刈","ceifa, foice"],["-harai","払","varrida"],["-otoshi","落","queda"],["-guruma","車","roda"],["-goshi / -koshi","腰","quadril"],["-gake","掛","gancho, enganche"],["-gaeshi","返","inversão, contragolpe"],["-makikomi","巻込","enrolar"],["-gatame","固","imobilização, trava"],["-jime","絞","estrangulamento"],["-hishigi","挫","quebrar, forçar articulação"],["-garami","緘","enrolar, torcer"],["-waza","技","técnica"],["O-","大","grande"],["Ko-","小","pequeno"],["Uki","浮","flutuante"],["Kuzure","崩","variação, desfeito"],["Ura","裏","reverso, atrás"],["Sumi","隅","canto"]
+];
+
+var YTID={"Seoi-nage":"zIq0xI0ogxk","Ippon-seoi-nage":"FQnOlCxo4oI","Seoi-otoshi":"vu1TMVNyx34","Tai-otoshi":"4x6S3Q-Ktv8","Kata-guruma":"cnHRhSy8yi4","Sukui-nage":"vU6aJ2kFxoI","Obi-otoshi":"ff8U2TVZIYI","Uki-otoshi":"6H5tmncOY4Q","Sumi-otoshi":"lLU9wv52ni0","Yama-arashi":"MGlyKmSuzdc","Obi-tori-gaeshi":"bpc82SrunUU","Morote-gari":"BHLQS4K85bs","Kuchiki-taoshi":"ZNL47q1aJNY","Kibisu-gaeshi":"tJylJYfBliA","Uchi-mata-sukashi":"V-RS3uhtVWM","Ko-uchi-gaeshi":"_MWAdKYhgu4","Uki-goshi":"bPKwtB4lyOQ","O-goshi":"yhu1mfy2vJ4","Koshi-guruma":"SU7Id6uVJ44","Tsurikomi-goshi":"McfzA0yRVt4","Sode-tsurikomi-goshi":"QsmAxpmYhuI","Harai-goshi":"qTo8HlAAkOo","Tsuri-goshi":"51Htlp7xtfE","Hane-goshi":"M9_7De6A1kk","Utsuri-goshi":"4pQd_bghYrY","Ushiro-goshi":"ORIYstuxYT8","De-ashi-harai":"4BUUvqxi_Kk","Hiza-guruma":"JPJx9-oQgns","Sasae-tsurikomi-ashi":"699i--pvYmE","O-soto-gari":"c-A_nP7mKAc","O-uchi-gari":"0itJFhV9pDQ","Ko-soto-gari":"jeQ541Sclj4","Ko-uchi-gari":"3Jb3tZvr9Ng","Okuri-ashi-harai":"nw1ZdRjtyxk","Uchi-mata":"iUpSu5J-bgw","Ko-soto-gake":"8b6kY4s4zH4","Ashi-guruma":"ROeayhvTFhU","Harai-tsurikomi-ashi":"gGPXvWL8VbE","O-guruma":"SnZciTAY9vc","O-soto-guruma":"92KbCm6pQeI","O-soto-otoshi":"2DsVvIXfyNg","Tsubame-gaeshi":"GwweWqqkb5g","O-soto-gaeshi":"8ZjM3X_Wypg","O-uchi-gaeshi":"dCyZTXYdIX4","Hane-goshi-gaeshi":"9bZAZSBtnAs","Harai-goshi-gaeshi":"4U3It-7PPsc","Uchi-mata-gaeshi":"Sy6sPB8snXY","Tomoe-nage":"880WbHvHv6A","Sumi-gaeshi":"5VhduA5xkbA","Hikikomi-gaeshi":"92zUYWBp5N8","Tawara-gaeshi":"TmTWgrmViZc","Ura-nage":"Fgi9b8DJ5sQ","Yoko-otoshi":"MnNG67pF_a0","Tani-otoshi":"3b9Me3Fohpk","Hane-makikomi":"6CRBweQwZjg","Soto-makikomi":"bWG9O1BVzeg","Uchi-makikomi":"5BowcjfqaVc","Uki-waza":"weVByj1306A","Yoko-wakare":"bp1tscHlePI","Yoko-guruma":"MehP6I5cY2c","Yoko-gake":"tP1Sj1uFJMY","Daki-wakare":"Hr0cOMGBDYo","O-soto-makikomi":"DGDv2gMWisp","Uchi-mata-makikomi":"jZXENTLpJCI","Harai-makikomi":"VBaHzKaCXss","Ko-uchi-makikomi":"_1eygIXlj_w","Kani-basami":"OR-HGHnarYc","Kawazu-gake":"w6G57bWACi0","Kesa-gatame":"NDaQuJOFBYk","Kuzure-kesa-gatame":"Q2fb9jaoUFQ","Ushiro-kesa-gatame":"SBapox2M2dE","Kata-gatame":"zQR3fgHkO_Q","Kami-shiho-gatame":"HFuMjOv0WN8","Kuzure-kami-shiho-gatame":"YUrogQWdwiY","Yoko-shiho-gatame":"TT7XJVSEQxA","Tate-shiho-gatame":"55-rFmBx53g","Uki-gatame":"e_lalqxSHp0","Ura-gatame":"eeAHZB0v3XY","Nami-juji-jime":"k2cHry9HByQ","Gyaku-juji-jime":"t3tQriIPdlI","Kata-juji-jime":"3VZVUAmiMD8","Hadaka-jime":"9f0n8jez7iA","Okuri-eri-jime":"EiqyoVcIAi8","Kataha-jime":"yaTGgRBUFw8","Katate-jime":"cHeIs-fSqwE","Ryote-jime":"-RHC4V7TQiY","Sode-guruma-jime":"E3nvQzmsys4","Tsukkomi-jime":"dKKpnD3eLcY","Sankaku-jime":"lq1CUBRAm7s","Do-jime":"D_0fFcoIbvY","Ude-garami":"AIlTvZb4RlE","Ude-hishigi-juji-gatame":"OWgSOlCuBrw","Ude-hishigi-ude-gatame":"SBf0aTma1VI","Ude-hishigi-hiza-gatame":"H2HtAJdiJcE","Ude-hishigi-waki-gatame":"8F5p1zuJRG0","Ude-hishigi-hara-gatame":"ZzEycg8R_9M","Ude-hishigi-ashi-gatame":"ClY7g_pX-4s","Ude-hishigi-te-gatame":"6DnvhY0tQVM","Ude-hishigi-sankaku-gatame":"WefAmW4azhk","Ashi-garami":"BWWb0GoAtZw"};
+
+var GROUPS = [
+  {id:"te", fam:"nage", pt:"Te-waza", jp:"手技", desc:"Técnicas de braço"},
+  {id:"koshi", fam:"nage", pt:"Koshi-waza", jp:"腰技", desc:"Técnicas de quadril"},
+  {id:"ashi", fam:"nage", pt:"Ashi-waza", jp:"足技", desc:"Técnicas de perna"},
+  {id:"ma", fam:"nage", pt:"Ma-sutemi-waza", jp:"真捨身技", desc:"Sacrifício para trás"},
+  {id:"yoko", fam:"nage", pt:"Yoko-sutemi-waza", jp:"横捨身技", desc:"Sacrifício lateral"},
+  {id:"osae", fam:"katame", pt:"Osaekomi-waza", jp:"抑込技", desc:"Imobilizações"},
+  {id:"shime", fam:"katame", pt:"Shime-waza", jp:"絞技", desc:"Estrangulamentos"},
+  {id:"kansetsu", fam:"katame", pt:"Kansetsu-waza", jp:"関節技", desc:"Chaves de articulação"}
+];
+var FAMS = {nage:{jp:"投技", pt:"Nage-waza · Projeções"}, katame:{jp:"固技", pt:"Katame-waza · Trabalho de solo"}};
+var KEY = "kodokan100-dominados";
+var done = {};
+try {
+  var raw = JSON.parse(localStorage.getItem(KEY) || "{}");
+  done = {};
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+    Object.keys(raw).forEach(function (k) { if (/^(\d|[1-9]\d)$/.test(k) && raw[k]) done[k] = 1; });
+  }
+} catch (e) { done = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+
+var $ = function (id) { return document.getElementById(id); };
+var ESC_MAP = {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"};
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ESC_MAP[c]; }); }
+
+var byName = Object.create(null);
+DATA.forEach(function (t, i) { t.id = i; byName[t.n] = t; t.kyo = 0; });
+GOKYO.forEach(function (list, i) { list.forEach(function (n) { if (byName[n]) byName[n].kyo = i + 1; }); });
+var gById = Object.create(null); GROUPS.forEach(function (g) { gById[g.id] = g; });
+var KYO_FIRST = {1:"Branca/Cinza (11º Kyû)", 2:"Laranja (4º Kyû)", 3:"Verde (3º Kyû)", 4:"Roxa (2º Kyû)", 5:"Marrom (1º Kyû)"};
+
+function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[\s\-']+/g, ""); }
+DATA.forEach(function (t) { t.s = norm(t.n + t.k + gById[t.g].pt); });
+
+function ytUrl(t) { return YTID[t.n] ? "https://www.youtube.com/embed/" + YTID[t.n] + "?rel=0" : null; }
+function ytWatch(t) { return YTID[t.n] ? "https://www.youtube.com/watch?v=" + YTID[t.n] : t.v; }
+function whereText(t) {
+  var parts = [];
+  if (t.kyo) parts.push(t.kyo + "º Kyô do Gokyo, cobrado a partir da faixa " + KYO_FIRST[t.kyo]);
+  NAGE_KATA.forEach(function (k) { if (k.items.indexOf(t.n) > -1) parts.push("faz parte do Nage-no-kata (" + k.g + ")"); });
+  if (t.g === "osae") parts.push("imobilização: cobrada desde a Branca/Cinza, em quantidade crescente");
+  if (t.g === "shime") parts.push("estrangulamento: cobrado nas faixas Roxa e Marrom");
+  if (KANSETSU_ELBOW.indexOf(t.n) > -1) parts.push("chave de cotovelo: cobrada nas faixas Roxa e Marrom");
+  return parts.length ? "No exame: " + parts.join("; ") + "." : "Não consta na lista de exigências do regulamento de faixas.";
+}
+var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* ===== Técnicas ===== */
+var state = { q: "", g: "all", pend: false, kyo: "all" };
+var visible = [];
+function buildChips() {
+  var h = '<button class="chip" data-g="all" aria-pressed="true">Todos <small>100</small></button>';
+  GROUPS.forEach(function (g) {
+    var n = DATA.filter(function (t) { return t.g === g.id; }).length;
+    h += '<button class="chip" data-g="' + g.id + '" aria-pressed="false"><span class="jp">' + g.jp + '</span> ' + esc(g.pt.replace("-waza", "")) + ' <small>' + n + '</small></button>';
+  });
+  $("chips").innerHTML = h;
+}
+function renderTech() {
+  var q = norm(state.q);
+  visible = DATA.filter(function (t) {
+    var kyoOk = state.kyo === "all" || (state.kyo === "out" ? !t.kyo : t.kyo === +state.kyo);
+    return kyoOk && (state.g === "all" || t.g === state.g) && (!q || t.s.indexOf(q) > -1) && (!state.pend || !done[t.id]);
+  });
+  var html = "", lastFam = "";
+  GROUPS.forEach(function (g) {
+    var items = visible.filter(function (t) { return t.g === g.id; });
+    if (!items.length) return;
+    if (g.fam !== lastFam) { html += '<h2 class="family-title">' + FAMS[g.fam].jp + ' · ' + esc(FAMS[g.fam].pt) + '</h2>'; lastFam = g.fam; }
+    var total = DATA.filter(function (t) { return t.g === g.id; });
+    var dn = total.filter(function (t) { return done[t.id]; }).length;
+    html += '<section class="grp"><div class="fam"><span class="kj">' + g.jp + '</span><h2>' + esc(g.pt) + '</h2><span class="sub" style="margin:0">' + esc(g.desc) + '</span><span class="cnt">' + dn + '/' + total.length + ' dominados</span></div><div class="grid">';
+    items.forEach(function (t) {
+      var d = !!done[t.id];
+      html += '<div class="card' + (d ? ' done' : '') + '">' +
+        '<button class="open" data-open="' + t.id + '" style="all:unset;position:absolute;inset:0;cursor:pointer;border-radius:12px" aria-label="Ver vídeo: ' + esc(t.n) + '"></button>' +
+        '<span class="kanji">' + t.k + '</span><span class="meta"><span class="name">' + esc(t.n) + '</span><span class="num">' + esc(g.pt.replace("-waza", "")) + ' · ' + t.i + (t.kyo ? ' · ' + t.kyo + 'º Kyô' : '') + '</span></span>' +
+        '<button class="tick" style="z-index:1" data-tick="' + t.id + '" aria-pressed="' + d + '" aria-label="Marcar ' + esc(t.n) + ' como dominado">' + CHECK + '</button></div>';
+    });
+    html += '</div></section>';
+  });
+  $("list").innerHTML = html || '<div class="empty">Nenhum golpe encontrado. Tente outro nome ou limpe os filtros.</div>';
+  var f = state.q || state.g !== "all" || state.pend || state.kyo !== "all";
+  $("shown").textContent = f ? visible.length + " golpe" + (visible.length === 1 ? "" : "s") + " na lista" : "";
+  stats();
+}
+function stats() {
+  var n = DATA.filter(function (t) { return done[t.id]; }).length;
+  $("doneN").textContent = n; $("donePct").textContent = n + "%";
+  $("barFill").style.width = n + "%"; $("bar").setAttribute("aria-valuenow", n);
+}
+
+/* ===== Exame de faixa ===== */
+function chip(n) {
+  var t = byName[n]; if (!t) return "";
+  return '<button class="tchip' + (done[t.id] ? ' done' : '') + '" data-tech="' + t.id + '"><span class="kj">' + t.k + '</span>' + esc(t.n) + '</button>';
+}
+function chips(list) { return '<div class="tchips">' + list.map(chip).join("") + '</div>'; }
+function cnt(list) { return list.filter(function (n) { return byName[n] && done[byName[n].id]; }).length; }
+var selectedBelt = 0;
+function renderExame() {
+  var h = '<h2 class="pt">Exame de Faixa</h2>';
+  h += '<p class="lead">Selecione uma faixa para ver os requisitos teóricos e as técnicas práticas exigidas. Toque em um golpe para ver o vídeo e a execução.</p>';
+  /* Hierarquia das faixas */
+  h += '<div class="ukemi-section" style="margin-top:0;margin-bottom:24px"><h3 style="color:var(--gold)">Hierarquia das Faixas (Kyu e Dan)</h3>';
+  h += '<p class="lead">A evolução no Judô divide-se entre os graus inferiores (<b>Kyu</b> — faixas coloridas, em ordem decrescente até o 1º Kyu) e os graus superiores (<b>Dan</b> — <i>Yudansha</i>, a partir da faixa preta):</p>';
+  h += '<div style="overflow-x:auto"><table class="ukemi-tbl" style="width:100%;max-width:100%"><thead><tr><th style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)">Ordem</th><th style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)">Cor da Faixa</th><th style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)">Graduação</th><th style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)">Nomenclatura / Observação</th></tr></thead><tbody>';
+  var ranks = [
+    ["1ª","#e8e8e8","Branca","Mukyū / 11º Kyū","Iniciante (sem graduação / entrada no dojô)"],
+    ["2ª","#9a9a9a","Cinza (e Ponta Cinza)","11º Kyū e 10º Kyū","Primeira graduação técnica e fundamentos de Ukemi"],
+    ["3ª","#2f6fd1","Azul","9º Kyū (ou 8º Kyū)","Varia conforme faixa etária e federação"],
+    ["4ª","#f0c419","Amarela","8º / 7º Kyū","Consolidação de Nage-waza e Osaekomi-waza básicos"],
+    ["5ª","#f08a1c","Laranja","6º / 5º Kyū","Introdução a combinações e Sutemi-waza"],
+    ["6ª","#2f9e55","Verde","4º / 3º Kyū","Introdução a Shime-waza e Kansetsu-waza (conforme idade)"],
+    ["7ª","#7b3fa8","Roxa","2º Kyū","Aprofundamento no Gokyo e séries do Nage-no-kata"],
+    ["8ª","#7a4a26","Marrom","1º Kyū","Última graduação Kyu antes do exame de faixa preta"],
+    ["9ª","#1a1a1a","Preta (Yūdansha)","1º ao 5º Dan","<b>1º Dan:</b> Shodan · <b>2º Dan:</b> Nidan · <b>3º Dan:</b> Sandan · <b>4º Dan:</b> Yondan · <b>5º Dan:</b> Godan"],
+    ["10ª","linear-gradient(90deg,#dc2626 50%,#f8f8f8 50%)","Coral (Vermelha e Branca — Kōhaku)","6º ao 8º Dan","<b>6º Dan:</b> Rokudan · <b>7º Dan:</b> Shichidan · <b>8º Dan:</b> Hachidan (Mestres / Kodansha)"],
+    ["11ª","#dc2626","Vermelha","9º e 10º Dan","<b>9º Dan:</b> Kudan · <b>10º Dan:</b> Jūdan (Graus máximos do Kodokan)"]
+  ];
+  ranks.forEach(function(r) {
+    h += '<tr><td style="font-weight:700;padding:10px">' + r[0] + '</td><td style="padding:10px"><span style="display:inline-block;width:24px;height:12px;border-radius:3px;border:1px solid rgba(128,128,128,.3);vertical-align:middle;margin-right:8px;background:' + r[1] + '"></span><b>' + r[2] + '</b></td><td style="padding:10px;color:var(--muted)">' + r[3] + '</td><td style="padding:10px;color:var(--muted)">' + r[4] + '</td></tr>';
+  });
+  h += '</tbody></table></div></div>';
+
+  h += '<h3 class="sec">Programa por Faixa</h3>';
+  h += '<div class="belt-sel" id="beltSel">';
+  BELTS.forEach(function(b, i) {
+    h += '<button class="belt-sel-btn" data-belt="' + i + '" aria-pressed="' + (i === selectedBelt) + '">';
+    h += '<div class="bsw" style="background:' + b.css + '"></div>';
+    h += '<h4>Faixa ' + esc(b.name) + '</h4><span>' + esc(b.k) + '</span></button>';
+  });
+  h += '</div><div id="beltPanel"></div>';
+
+  /* Ukemi */
+  h += '<div class="ukemi-section"><h3>Ukemi (Amortecimentos de Queda)</h3>';
+  h += '<p class="lead">As quedas são a base de segurança do Judô e devem ser praticadas desde a posição sentada até em pé.</p>';
+  h += '<div class="ukemi-grid"><table class="ukemi-tbl"><tbody>';
+  var ukemis = [
+    ["Ushiro-ukemi","<span class=\"desc-label\">Queda de costas:</span> queixo colado no peito, bate ambos os braços no tatame a ~45°."],
+    ["Yoko-ukemi","<span class=\"desc-label\">Queda lateral:</span> cai de lado batendo um braço no tatame; perna de baixo estendida, de cima flexionada."],
+    ["Mae-ukemi","<span class=\"desc-label\">Queda para frente:</span> amortece nos antebraços e palmas sem deixar o rosto bater."],
+    ["Zempō-kaiten-ukemi","<span class=\"desc-label\">Rolamento frontal:</span> projeção diagonal sobre um ombro, passando pelas costas e finalizando em base."]
+  ];
+  ukemis.forEach(function(u) { h += "<tr><td class=\"jn\">" + u[0] + "</td><td>" + u[1] + "</td></tr>"; });
+  h += '</tbody></table>';
+  h += '<div><div class="ukemi-video"><iframe src="https://www.youtube.com/embed/VoktcQAxEPg?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Kodomo-no-kata (Ukemi)" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+  h += '<p style="margin-top:8px;font-size:12.5px;color:var(--muted)">Demonstração prática de Ukemi <a href="https://www.youtube.com/watch?v=VoktcQAxEPg" target="_blank" rel="noopener noreferrer">Abrir no YouTube →</a></p></div>';
+  h += '</div></div>';
+
+  $("v-exame").innerHTML = h;
+  renderBeltPanel();
+  $("beltSel").addEventListener("click", function(e) {
+    var b = e.target.closest(".belt-sel-btn"); if (!b) return;
+    selectedBelt = +b.dataset.belt;
+    Array.prototype.forEach.call($("beltSel").children, function(x) { x.setAttribute("aria-pressed", x === b); });
+    renderBeltPanel();
+  });
+}
+function renderBeltPanel() {
+  var b = BELTS[selectedBelt]; if (!b) return;
+  var have = cnt(b.techs), need = b.techs.length, pct = need ? Math.round(have / need * 100) : 0;
+  var h = '<article class="belt"><div class="belt-h"><span class="swatch" style="background:' + b.css + '"></span><div><h3>Programa de Exame: Faixa ' + esc(b.name) + ' (' + esc(b.k) + ')</h3><span class="k" style="color:var(--muted);font-size:13px">Requisitos teóricos, fundamentos e técnicas práticas integradas aos vídeos do Kodokan.</span></div></div><div class="belt-b">';
+
+  /* Teoria em dois blocos */
+  h += '<h4 style="font-size:16px;color:var(--gold);margin:0 0 4px">Parte Teórica &amp; Fundamentos</h4>';
+  h += '<div class="theory-cols">';
+  h += '<div class="theory-card"><h4>Conhecimentos Gerais</h4><ul>';
+  (b.theory || []).forEach(function(s) { h += '<li>' + esc(s) + '</li>'; });
+  h += '</ul></div>';
+  h += '<div class="theory-card"><h4>Fundamentos Técnicos</h4><ul>';
+  (b.fundamentos || []).forEach(function(s) { h += '<li>' + esc(s) + '</li>'; });
+  h += '</ul></div></div>';
+
+  /* Técnicas em cards grandes */
+  h += '<h4 style="font-size:16px;color:var(--gold);margin:16px 0 10px">Técnicas Práticas Exigidas (Clique para Vídeo e Execução)</h4>';
+  h += '<div class="grid">';
+  b.techs.forEach(function(n) {
+    var t = byName[n]; if (!t) return;
+    var d = !!done[t.id];
+    var g = gById[t.g];
+    h += '<div class="card' + (d ? ' done' : '') + '">' +
+      '<button class="open" data-tech="' + t.id + '" style="all:unset;position:absolute;inset:0;cursor:pointer;border-radius:12px" aria-label="Ver vídeo: ' + esc(t.n) + '"></button>' +
+      '<span class="kanji">' + t.k + '</span><span class="meta"><span class="name">' + esc(t.n) + '</span><span class="num">' + esc(g.pt.replace("-waza", "")) + ' · ' + t.i + (t.kyo ? ' · ' + t.kyo + 'º Kyô' : '') + '</span></span>' +
+      '<button class="tick" style="z-index:1" data-tick="' + t.id + '" aria-pressed="' + d + '" aria-label="Marcar ' + esc(t.n) + '">' + CHECK + '</button></div>';
+  });
+  h += '</div>';
+
+  /* Barra de progresso */
+  h += '<div class="bprog" style="margin-top:14px"><span>' + have + ' de ' + need + ' marcadas</span><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+  h += '</div></article>';
+  $("beltPanel").innerHTML = h;
+}
+
+/* ===== História ===== */
+function renderHistoria() {
+  var h = '<div class="ukemi-section" style="margin-top:0;margin-bottom:24px">';
+  h += '<h3 style="color:var(--gold);font-size:20px;margin:0 0 12px">História do Judô e o Instituto Kodokan</h3>';
+  h += '<p style="margin:0 0 14px">O <b>Judô</b> (柔道 — <i>"Caminho Suave"</i> ou <i>"caminho por intermédio do qual se encontra a suavidade da vida"</i>) foi fundado no Japão em <b>1882</b> pelo professor <b>Jigoro Kano</b> (1860–1938), considerado o "pai" da Educação Física no Japão. Apesar de sua compleição franzina (cerca de 1,50 m e 50 kg), Kano dedicou-se a estudar profundamente os antigos estilos de Ju-Jutsu (como Tenjin Shinyo-ryu e Kito-ryu).</p>';
+  h += '<p style="margin:0 0 14px">Buscando explicações científicas para os golpes — baseadas nas leis da dinâmica, ação e reação, equilíbrio, gravidade e sistema de alavancas —, Sensei Kano selecionou e classificou as técnicas mais eficientes, eliminou movimentos traumáticos para permitir a prática segura em combate livre (<i>Randori</i>) e fundou em fevereiro de 1882 o <b>Instituto Kodokan</b> em Tóquio, hoje reconhecido como a Meca do Judô mundial.</p>';
+  h += '<h4 style="color:var(--blue);font-size:16px;margin:18px 0 8px">O Judô no Brasil</h4>';
+  h += '<p style="margin:0 0 14px">Os imigrantes japoneses trouxeram o Judô ao Brasil por volta de <b>1908</b>, ganhando grande impulso a partir de <b>1914</b> com a chegada de <b>Mitsuyo Maeda (Conde Koma)</b>, discípulo direto de Jigoro Kano. Em 1956, uma equipe brasileira participou pela primeira vez de competições internacionais, e em <b>1964</b> o Judô tornou-se esporte olímpico oficial nos Jogos de Tóquio — sendo hoje uma das modalidades mais vitoriosas do esporte olímpico brasileiro.</p>';
+  h += '<div style="border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0;max-width:100%"><p style="margin:0;font-style:italic">"Nunca te orgulhes de haver vencido um adversário; ao que venceste hoje poderá derrotar-te amanhã."</p><p style="margin:6px 0 0;font-weight:700;color:var(--gold);font-size:13px">— Mestre Jigoro Kano</p></div>';
+  h += '</div>';
+
+  h += '<h3 class="sec">Linha do tempo</h3><ol class="timeline">';
+  TIMELINE.forEach(function (e) { h += '<li><div class="y">' + esc(e.y) + '</div><div><h4>' + esc(e.t) + '</h4><p>' + esc(e.p) + '</p></div></li>'; });
+  h += '</ol>';
+  h += '<h3 class="sec">Os princípios de Kano</h3><div class="cards3">';
+  PRINCIPLES.forEach(function (p) { h += '<div class="pcard"><div class="jp">' + p.jp + '</div><h4>' + esc(p.t) + '</h4><p>' + esc(p.d) + '</p></div>'; });
+  h += '</div>';
+  h += '<h3 class="sec">Os oito valores do judô</h3><div class="vals">';
+  VALUES.forEach(function (v) { h += '<div><b>' + esc(v[0]) + '</b><span>' + esc(v[1]) + '</span></div>'; });
+  h += '</div>';
+  h += '<h3 class="sec">As formas (kata)</h3><div class="vgrid">';
+  KATAS.forEach(function (k) { h += '<div class="vrow nokj"><b>' + esc(k[0]) + '</b><span>' + esc(k[1]) + '</span></div>'; });
+  h += '</div>';
+  h += '<h3 class="sec">Etiqueta no dojo</h3><ul class="bul">';
+  ETIQUETA.forEach(function (e) { h += '<li>' + esc(e) + '</li>'; });
+  h += '</ul>';
+  $("v-historia").innerHTML = h;
+}
+
+/* ===== Vocabulário (sem modo teste) ===== */
+var vState = { q: "", cat: "all", belt: -1, only: false };
+/* Faixa (indice em BELTS) em que cada termo passa a ser cobrado. Termo sem entrada vale 0 (Cinza). */
+var VOCAB_BELT = Object.assign(Object.create(null), {
+  "Tori": 1, "Uke": 1, "Kuzushi": 1, "Tsukuri": 1, "Kake": 1, "Seiryoku zen'yo": 1, "Jita kyoei": 1, "Ju yoku go o seisu": 1,
+  "Kumi-kata": 1, "Taisabaki": 1, "Ayumi-ashi": 1, "Tsugi-ashi": 1, "Fusegi": 1, "Uchikomi": 1,
+  "Nage-waza": 2, "Tachi-waza": 2, "Katame-waza": 2, "Ne-waza": 2, "Hajime": 2, "Matte": 2, "Sore-made": 2, "Osaekomi": 2, "Toketa": 2,
+  "Sono-mama": 2, "Yoshi": 2, "Randori": 2, "Nagekomi": 2, "Renraku-waza": 2, "Virada": 2,
+  "Ippon": 3, "Waza-ari": 3, "Shido": 3, "Sutemi-waza": 3, "Shiai": 3, "Kaeshi-waza": 3,
+  "Maitta": 4, "Kata": 4, "Kubi": 4, "Ude": 4,
+  "Hansoku-make": 5, "Gokyo no Waza": 5,
+  "Hantei": 6
+});
+function vBelt(v) {
+  if (v[0] === "Kata" && v[1] === "\u80A9") return 0; /* Kata = ombro */
+  return v[0] in VOCAB_BELT ? VOCAB_BELT[v[0]] : 0;
+}
+function vMatch(v, q, cat, belt, only) {
+  if (q && norm(v[0] + v[1] + v[2]).indexOf(q) < 0) return false;
+  if (cat !== "all" && v[3] !== cat) return false;
+  if (belt >= 0) { var b = vBelt(v); if (only ? b !== belt : b > belt) return false; }
+  return true;
+}
+var CATS = [];
+VOCAB.forEach(function (v) { if (CATS.indexOf(v[3]) < 0) CATS.push(v[3]); });
+function renderVocabShell() {
+  var h = '<h2 class="pt">Vocabulário do treino</h2><p class="lead">As palavras que você ouve no dojo, em japonês, com o significado.</p>';
+  h += '<div class="row"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="vq" type="search" placeholder="Buscar palavra ou significado" autocomplete="off" aria-label="Buscar no vocabulário"></div></div>';
+  h += '<h3 class="sec" style="margin:20px 0 4px">Graduação</h3><p class="lead" style="margin:0 0 2px;font-size:13px">Mostra os termos cobrados até a faixa escolhida. Marque a opção abaixo para ver só os que entram naquela faixa.</p>';
+  h += '<div class="chips" id="vbelts" role="group" aria-label="Filtrar por graduação"></div>';
+  h += '<div class="tools"><label><input type="checkbox" id="vonly"> Só os termos novos desta faixa</label><span id="vshown"></span></div>';
+  h += '<h3 class="sec" style="margin:20px 0 4px">Tema</h3><div class="chips" id="vcats" role="group" aria-label="Filtrar por tema" style="margin-top:6px"></div><div class="vgrid" id="vlist" style="margin-top:14px"></div>';
+
+  h += '<h3 class="sec">Contagem em Japonês (1 a 100)</h3>';
+  h += '<p class="lead">Usada nos aquecimentos, alongamentos e repetições de uchi-komi.</p>';
+  h += '<div class="tblwrap" style="max-width:700px"><table class="stbl"><thead><tr><th>Nº</th><th>Rōmaji (Escrita)</th><th>Kanji</th><th>Pronúncia (PT-BR)</th><th>Observação</th></tr></thead><tbody>';
+  var KAZU = [
+    [1,"Ichi","一","Iti","—"],
+    [2,"Ni","二","Ni","—"],
+    [3,"San","三","San","—"],
+    [4,"Shi / Yon","四","Xi / Yon","Usa-se Shi na contagem tradicional"],
+    [5,"Go","五","Gô","—"],
+    [6,"Roku","六","Rôku","—"],
+    [7,"Shichi / Nana","七","Xiti / Nana","Usa-se Shichi na contagem tradicional"],
+    [8,"Hachi","八","Rati","\"H\" tem som aspirado de \"R\" leve"],
+    [9,"Kyū / Ku","九","Kiú / Ku","—"],
+    [10,"Jū","十","Dju","—"],
+    [20,"Ni-jū","二十","Ni-dju","2 × 10 (Ni + Jū)"],
+    [30,"San-jū","三十","San-dju","3 × 10 (San + Jū)"],
+    [40,"Yon-jū","四十","Yon-dju","4 × 10 (usa-se Yon)"],
+    [50,"Go-jū","五十","Gô-dju","5 × 10 (Go + Jū)"],
+    [60,"Roku-jū","六十","Rôku-dju","6 × 10 (Roku + Jū)"],
+    [70,"Nana-jū","七十","Nana-dju","7 × 10 (usa-se Nana)"],
+    [80,"Hachi-jū","八十","Rati-dju","8 × 10 (Hachi + Jū)"],
+    [90,"Kyū-jū","九十","Kiú-dju","9 × 10 (Kyū + Jū)"],
+    [100,"Hyaku","百","Hiaku","Cem"]
+  ];
+  KAZU.forEach(function(r) { h += '<tr><td><b>' + r[0] + '</b></td><td>' + esc(r[1]) + '</td><td class="kj">' + r[2] + '</td><td>' + esc(r[3]) + '</td><td style="color:var(--muted);font-size:12.5px">' + esc(r[4]) + '</td></tr>'; });
+  h += '</tbody></table></div>';
+
+  $("v-vocabulario").innerHTML = h;
+  var c = '<button class="chip" data-vc="all" aria-pressed="true">Todos <small></small></button>';
+  CATS.forEach(function (k) { c += '<button class="chip" data-vc="' + esc(k) + '" aria-pressed="false">' + esc(k) + ' <small></small></button>'; });
+  $("vcats").innerHTML = c;
+  var bc = '<button class="chip" data-vb="-1" aria-pressed="true">Todas <small></small></button>';
+  BELTS.forEach(function (b, i) { bc += '<button class="chip" data-vb="' + i + '" aria-pressed="false"><span class="vdot" data-b="' + i + '"></span>' + esc(b.name) + ' <small></small></button>'; });
+  $("vbelts").innerHTML = bc;
+  $("vq").addEventListener("input", function (e) { vState.q = e.target.value; renderVocab(); });
+  $("vbelts").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    var n = parseInt(b.dataset.vb, 10);
+    vState.belt = (Number.isInteger(n) && n >= 0 && n < BELTS.length) ? n : -1;
+    Array.prototype.forEach.call($("vbelts").children, function (x) { x.setAttribute("aria-pressed", x === b); });
+    renderVocab();
+  });
+  $("vonly").addEventListener("change", function (e) { vState.only = e.target.checked; renderVocab(); });
+  $("vcats").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    vState.cat = (b.dataset.vc === "all" || CATS.indexOf(b.dataset.vc) > -1) ? b.dataset.vc : "all";
+    Array.prototype.forEach.call($("vcats").children, function (x) { x.setAttribute("aria-pressed", x === b); });
+    renderVocab();
+  });
+  renderVocab();
+}
+function renderVocab() {
+  var q = norm(vState.q), h = "", shown = 0;
+  VOCAB.forEach(function (v) {
+    if (!vMatch(v, q, vState.cat, vState.belt, vState.only)) return;
+    shown++;
+    var bi = vBelt(v);
+    h += '<div class="vrow' + (v[1] ? '' : ' nokj') + '">' + (v[1] ? '<span class="kj">' + esc(v[1]) + '</span>' : '') + '<b>' + esc(v[0]) + '</b><span>' + esc(v[2]) + ' <i class="vtag" data-b="' + bi + '">' + esc(BELTS[bi].name) + '</i></span></div>';
+  });
+  $("vlist").innerHTML = h || '<div class="empty">Nenhuma palavra encontrada. Tente outra graduação ou limpe a busca.</div>';
+  $("vshown").textContent = shown + (shown === 1 ? " termo" : " termos");
+  Array.prototype.forEach.call($("vcats").children, function (x) {
+    var c = x.dataset.vc;
+    x.querySelector("small").textContent = VOCAB.filter(function (v) { return vMatch(v, q, c, vState.belt, vState.only); }).length;
+  });
+  Array.prototype.forEach.call($("vbelts").children, function (x) {
+    var b = parseInt(x.dataset.vb, 10);
+    x.querySelector("small").textContent = VOCAB.filter(function (v) { return vMatch(v, q, vState.cat, b, vState.only); }).length;
+  });
+}
+
+/* ===== Simulado ===== */
+var quiz = { questions: [], idx: 0, score: 0, total: 0, answered: false, config: null };
+function shuffle(arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* Técnicas permitidas por faixa (cumulativo) */
+function getTechsForBelt(beltIdx) {
+  var allowed = [];
+  for (var i = 0; i <= beltIdx; i++) {
+    BELTS[i].techs.forEach(function(n) { if (allowed.indexOf(n) < 0) allowed.push(n); });
+  }
+  return allowed;
+}
+
+function generateQuestions(cats, num, beltIdx) {
+  var pool = [];
+  var allowedTechs = (beltIdx >= 0 && beltIdx < BELTS.length) ? getTechsForBelt(beltIdx) : null;
+  var techData = allowedTechs ? DATA.filter(function(t) { return allowedTechs.indexOf(t.n) > -1; }) : DATA;
+
+  if (cats.vocab) {
+    var beltOk = beltIdx >= 0 && beltIdx < BELTS.length;
+    var usable = VOCAB.filter(function(v){ return v[2] && v[0] && (!beltOk || vBelt(v) <= beltIdx); });
+    usable.forEach(function(v) {
+      var samecat = usable.filter(function(w){ return w[0] !== v[0] && w[3] === v[3]; });
+      var allOther = usable.filter(function(w){ return w[0] !== v[0]; });
+      var wrongs = samecat.length >= 3 ? shuffle(samecat) : shuffle(allOther);
+      if (wrongs.length < 3) return;
+      /* Garantir 4 opções únicas */
+      var optsSet = [v[2]];
+      for (var i = 0; i < wrongs.length && optsSet.length < 4; i++) {
+        if (optsSet.indexOf(wrongs[i][2]) < 0) optsSet.push(wrongs[i][2]);
+      }
+      if (optsSet.length < 3) return;
+      pool.push({
+        type: "vocab",
+        q: 'O que significa "' + v[0] + '"?' + (v[1] ? '\n' + v[1] : ''),
+        kanji: v[1],
+        correct: v[2],
+        opts: shuffle(optsSet),
+        expl: v[0] + (v[1] ? ' (' + v[1] + ')' : '') + ' = ' + v[2]
+      });
+    });
+  }
+  if (cats.tecnicas) {
+    var grpNames = {}; GROUPS.forEach(function(g){ grpNames[g.id] = g.pt; });
+    var allGrpVals = GROUPS.map(function(g){ return g.pt; });
+    techData.forEach(function(t) {
+      /* Pergunta: a qual grupo pertence? */
+      var wrongGrps = shuffle(allGrpVals.filter(function(g){ return g !== grpNames[t.g]; }));
+      if (wrongGrps.length >= 3) {
+        pool.push({
+          type: "grupo",
+          q: 'A qual grupo pertence ' + t.n + '?',
+          kanji: t.k,
+          correct: grpNames[t.g],
+          opts: shuffle([grpNames[t.g], wrongGrps[0], wrongGrps[1], wrongGrps[2]]),
+          expl: t.n + ' (' + t.k + ') pertence ao grupo ' + grpNames[t.g] + '.'
+        });
+      }
+      /* Pergunta: qual técnica tem esta descrição? */
+      if (EXPL[t.n]) {
+        var othersT = shuffle(techData.filter(function(o){ return o.n !== t.n && EXPL[o.n]; }));
+        if (othersT.length >= 3) {
+          pool.push({
+            type: "descricao",
+            q: 'Qual técnica tem esta descrição?\n"' + EXPL[t.n].substring(0, 120) + '…"',
+            kanji: '',
+            correct: t.n,
+            opts: shuffle([t.n, othersT[0].n, othersT[1].n, othersT[2].n]),
+            expl: 'A descrição é do ' + t.n + ' (' + t.k + ').'
+          });
+        }
+      }
+    });
+  }
+  if (cats.historia) {
+    TIMELINE.forEach(function(e) {
+      var others = shuffle(TIMELINE.filter(function(o){ return o.t !== e.t && o.y !== e.y; }));
+      if (others.length < 3) return;
+      pool.push({
+        type: "historia",
+        q: 'Quando aconteceu: "' + e.t + '"?',
+        kanji: '',
+        correct: e.y,
+        opts: shuffle([e.y, others[0].y, others[1].y, others[2].y]),
+        expl: e.t + ': ' + e.y + '. ' + e.p.substring(0, 100) + '…'
+      });
+    });
+  }
+  return shuffle(pool).slice(0, num);
+}
+
+function renderSimuladoSetup() {
+  var h = '<div class="quiz-setup">' +
+    '<h2 class="pt">Simulado de Judô</h2>' +
+    '<p>Escolha a faixa que vai prestar, os temas e a quantidade de perguntas.</p>' +
+    '<h3 class="sec" style="margin-top:16px">Simulado para qual faixa?</h3>' +
+    '<div class="belt-sel" id="qBeltSel" style="max-width:540px;margin:0 auto 16px">';
+  h += '<button class="belt-sel-btn" data-qbelt="-1" aria-pressed="true"><div class="bsw" style="background:linear-gradient(90deg,#9a9a9a,#2f6fd1,#f0c419,#f08a1c,#2f9e55,#7b3fa8,#7a4a26)"></div><h4>Todas</h4><span>100 técnicas</span></button>';
+  BELTS.forEach(function(b, i) {
+    var n = getTechsForBelt(i).length;
+    h += '<button class="belt-sel-btn" data-qbelt="' + i + '" aria-pressed="false">';
+    h += '<div class="bsw" style="background:' + b.css + '"></div>';
+    h += '<h4>' + esc(b.name) + '</h4><span>' + esc(b.k) + ' (' + n + ' téc.)</span></button>';
+  });
+  h += '</div>';
+  h += '<h3 class="sec">Temas</h3>' +
+    '<div class="quiz-opt">' +
+    '<label><input type="checkbox" id="qVocab" checked> Vocabulário <span class="desc">Significado das palavras do dojo cobradas até a faixa escolhida</span></label>' +
+    '<label><input type="checkbox" id="qTec" checked> Técnicas <span class="desc">Grupos, nomes e descrições dos golpes da faixa</span></label>' +
+    '<label><input type="checkbox" id="qHist"> História <span class="desc">Datas e eventos do judô</span></label>' +
+    '</div>' +
+    '<div class="quiz-num"><label for="qNum">Perguntas:</label><select id="qNum"><option value="10">10</option><option value="15">15</option><option value="20" selected>20</option><option value="30">30</option><option value="50">50</option></select></div>' +
+    '<button class="btn-start" id="qStart">Começar o simulado</button></div>';
+  $("v-simulado").innerHTML = h;
+
+  /* Belt selector clicks */
+  var selBelt = -1;
+  $("qBeltSel").addEventListener("click", function(e) {
+    var b = e.target.closest(".belt-sel-btn"); if (!b) return;
+    var bn = parseInt(b.dataset.qbelt, 10);
+    selBelt = (Number.isInteger(bn) && bn >= 0 && bn < BELTS.length) ? bn : -1;
+    Array.prototype.forEach.call($("qBeltSel").children, function(x) { x.setAttribute("aria-pressed", x === b); });
+  });
+
+  $("qStart").addEventListener("click", function() {
+    var cats = {
+      vocab: $("qVocab").checked,
+      tecnicas: $("qTec").checked,
+      historia: $("qHist").checked
+    };
+    if (!cats.vocab && !cats.tecnicas && !cats.historia) { cats.vocab = true; cats.tecnicas = true; }
+    var num = parseInt($("qNum").value, 10) || 20;
+    quiz.config = { cats: cats, num: num, beltIdx: selBelt };
+    quiz.questions = generateQuestions(cats, num, selBelt);
+    if (quiz.questions.length === 0) { quiz.questions = generateQuestions({vocab:true, tecnicas:true, historia:true}, num, -1); }
+    quiz.idx = 0; quiz.score = 0; quiz.total = quiz.questions.length; quiz.answered = false;
+    renderQuestion();
+  });
+}
+
+function renderQuestion() {
+  var q = quiz.questions[quiz.idx];
+  var letters = ["A", "B", "C", "D"];
+  var h = '<div class="quiz-area">' +
+    '<div class="quiz-top"><button class="btn" id="qBackMid" style="font-size:12px;padding:6px 12px">← Voltar</button><span class="quiz-counter">Pergunta ' + (quiz.idx + 1) + ' de ' + quiz.total + '</span>' +
+    '<div class="quiz-score-bar"><div class="bar"><i style="width:' + Math.round(quiz.idx / quiz.total * 100) + '%"></i></div></div></div>' +
+    '<div class="q-card"><p class="q-label">' + esc(q.type === "vocab" ? "Vocabulário" : q.type === "grupo" || q.type === "descricao" ? "Técnicas" : "História") + '</p>' +
+    '<p class="q-text">' + esc(q.q).replace(/\n/g, '<br>') + (q.kanji ? '<span class="q-kj">' + q.kanji + '</span>' : '') + '</p>' +
+    '<div class="q-opts" id="qOpts">';
+  q.opts.forEach(function(opt, i) {
+    h += '<button class="q-opt" data-ans="' + esc(opt) + '"><span class="q-letter">' + letters[i] + '</span><span>' + esc(opt) + '</span></button>';
+  });
+  h += '</div><div id="qExpl"></div><div class="q-next" id="qNextWrap" hidden><button class="btn-start" id="qNext">' +
+    (quiz.idx < quiz.total - 1 ? 'Próxima pergunta →' : 'Ver resultado') + '</button></div></div></div>';
+  $("v-simulado").innerHTML = h;
+  quiz.answered = false;
+
+  /* Single delegated handler on the quiz area */
+  $("v-simulado").onclick = function(e) {
+    /* Answer click */
+    var btn = e.target.closest(".q-opt");
+    if (btn && !quiz.answered) {
+      quiz.answered = true;
+      var chosen = btn.dataset.ans;
+      var correct = q.correct;
+      var isRight = chosen === correct;
+      if (isRight) quiz.score++;
+      var btns = $("qOpts").querySelectorAll(".q-opt");
+      btns.forEach(function(b) {
+        b.classList.add("locked");
+        if (b.dataset.ans === correct) b.classList.add("correct");
+        if (b === btn && !isRight) b.classList.add("wrong");
+      });
+      $("qExpl").innerHTML = isRight
+        ? '<div class="q-expl ok"><b>✓ Correto!</b>' + esc(q.expl) + '</div>'
+        : '<div class="q-expl err"><b>✗ Errou</b>A resposta certa é: <b>' + esc(correct) + '</b><br>' + esc(q.expl) + '</div>';
+      $("qNextWrap").hidden = false;
+      $("qNext").focus();
+      return;
+    }
+    /* Back button */
+    if (e.target.id === "qBackMid" || e.target.closest("#qBackMid")) { renderSimuladoSetup(); return; }
+    /* Next button click */
+    if (e.target.id === "qNext" || e.target.closest("#qNext")) {
+      if (quiz.idx < quiz.total - 1) { quiz.idx++; renderQuestion(); }
+      else renderResult();
+    }
+  };
+}
+
+function renderResult() {
+  var pct = Math.round(quiz.score / quiz.total * 100);
+  var cls = pct >= 70 ? "great" : pct >= 40 ? "ok" : "low";
+  var msg = pct >= 90 ? "Excelente! Você domina o conteúdo!" : pct >= 70 ? "Muito bem! Continue estudando!" : pct >= 40 ? "Bom começo! Revise os pontos fracos." : "Continue treinando! A prática leva à perfeição.";
+  var h = '<div class="quiz-result">' +
+    '<div class="big-score ' + cls + '">' + pct + '%</div>' +
+    '<p class="msg">' + esc(msg) + '</p>' +
+    '<p class="detail">Você acertou ' + quiz.score + ' de ' + quiz.total + ' perguntas.</p>' +
+    '<div class="btns"><button class="btn-start" id="qRetry">Refazer do zero</button><button class="btn" id="qBack">Voltar à configuração</button></div></div>';
+  $("v-simulado").innerHTML = h;
+  $("v-simulado").onclick = function(e) {
+    if (e.target.id === "qRetry" || e.target.closest("#qRetry")) {
+      /* Refazer com mesma config */
+      var c = quiz.config;
+      quiz.questions = generateQuestions(c.cats, c.num, c.beltIdx);
+      if (quiz.questions.length === 0) quiz.questions = generateQuestions({vocab:true,tecnicas:true,historia:true}, c.num, -1);
+      quiz.idx = 0; quiz.score = 0; quiz.total = quiz.questions.length; quiz.answered = false;
+      renderQuestion();
+    }
+    if (e.target.id === "qBack" || e.target.closest("#qBack")) {
+      renderSimuladoSetup();
+    }
+  };
+}
+
+/* ===== Modal / Vídeo ===== */
+var cur = null;
+function popupFeatures() {
+  var w = Math.min(980, screen.availWidth - 40), h = Math.min(760, screen.availHeight - 80);
+  var l = Math.max(0, Math.round((screen.availWidth - w) / 2)), tp = Math.max(0, Math.round((screen.availHeight - h) / 2));
+  return "popup=yes,width=" + w + ",height=" + h + ",left=" + l + ",top=" + tp + ",resizable=yes,scrollbars=yes";
+}
+function popupHTML(t) {
+  var g = gById[t.g];
+  return '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(t.n) + '</title><style>' +
+    'body{margin:0;background:#1c1916;color:#f0eae1;font:15px/1.6 Nunito,system-ui,sans-serif;padding:16px}' +
+    '.h{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}.k{font:700 34px/1.1 serif;color:#d55a3a}h1{margin:0;font-size:22px}' +
+    '.s{color:#a89c8e;font-size:13px;margin:2px 0 0}.v{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;max-width:100%}.v iframe{width:100%;height:100%;border:0;display:block}' +
+    '.b{margin-top:14px;padding:14px 16px;background:#332d28;border-radius:10px}.b h2{margin:0 0 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c4922a}.b p{margin:0}' +
+    '.w{margin-top:10px;color:#a89c8e;font-size:12.5px}a{color:#3a7bd5}' +
+    '</style><div class="h"><span class="k">' + t.k + '</span><div><h1>' + esc(t.n) + '</h1><p class="s">' + esc(g.pt) + ' (' + g.jp + ') · nº ' + t.i + '</p></div></div>' +
+    '<div class="v"><iframe src="' + (ytUrl(t) || "") + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+    '<p class="w">Se o vídeo não aparecer, <a href="' + esc(t.v) + '" target="_blank" rel="noopener noreferrer">abra no YouTube</a>.</p>' +
+    '<div class="b"><h2>Como executar</h2><p>' + esc(EXPL[t.n] || "") + '</p></div><p class="w">' + esc(whereText(t)) + '</p></html>';
+}
+function playPopup(id, fromModal) {
+  var t = DATA[id], w = null;
+  try { w = window.open("", "kodokan-player", popupFeatures()); } catch (e) { w = null; }
+  if (!w) { if (fromModal) { $("mVideo").innerHTML = '<div class="watch">O navegador bloqueou o popup. Permita popups para este site ou use "Abrir em nova aba".</div>'; } else openModal(id); return; }
+  try { w.document.open(); w.document.write(popupHTML(t)); w.document.close(); } catch (e) { try { w.location.href = embedUrl(t.v); } catch (e2) {} }
+  try { w.focus(); } catch (e) {}
+}
+function paintModalBtn() {
+  var d = !!done[cur];
+  var b = $("mDone"); b.setAttribute("aria-pressed", d); b.textContent = d ? "✓ Dominado" : "Marcar como dominado";
+}
+function openModal(id) {
+  var t = DATA[id], g = gById[t.g]; cur = id;
+  $("mKanji").textContent = t.k; $("mTitle").textContent = t.n;
+  $("mSub").textContent = g.pt + " (" + g.jp + ") · nº " + t.i + (t.kyo ? " · " + t.kyo + "º Kyô" : "");
+  $("mLink").href = ytWatch(t);
+  var howHtml = '<h4>Como Executar</h4>';
+  if (t.ku) {
+    howHtml += '<div class="step-grid"><div class="step-item"><strong>1. Kuzushi (Desequilíbrio)</strong><p>' + esc(t.ku) + '</p></div><div class="step-item"><strong>2. Tsukuri (Entrada)</strong><p>' + esc(t.ts) + '</p></div><div class="step-item"><strong>3. Kake (Projeção)</strong><p>' + esc(t.ka) + '</p></div></div>';
+  } else if (EXPL[t.n]) {
+    howHtml += '<p>' + esc(EXPL[t.n]) + '</p>';
+  }
+  howHtml += '<small style="display:block;margin-top:8px;color:var(--muted);font-size:12px">' + esc(whereText(t)) + '</small>';
+  $("mHow").innerHTML = howHtml;
+  var yt = ytUrl(t);
+  if (yt) {
+    $("mVideo").innerHTML = '<div class="player"><iframe src="' + yt + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="' + esc(t.n) + '" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+  } else {
+    $("mVideo").innerHTML = '<div class="player" style="display:grid;place-items:center;color:var(--muted);font-size:14px;padding:20px;text-align:center">Vídeo não disponível no player. Use o botão abaixo para abrir.</div>';
+  }
+  paintModalBtn();
+  $("ov").hidden = false; $("mClose").focus();
+}
+function closeModal() { $("ov").hidden = true; $("mVideo").innerHTML = ""; cur = null; }
+function step(dir) {
+  var ids = visible.map(function (t) { return t.id; });
+  var i = ids.indexOf(cur); if (i < 0 || !ids.length) return;
+  openModal(ids[(i + dir + ids.length) % ids.length]);
+}
+function toggle(id) { if (done[id]) delete done[id]; else done[id] = 1; save(); refresh(); if (cur !== null) paintModalBtn(); }
+
+/* ===== Abas ===== */
+var TABS = ["tecnicas", "exame", "historia", "vocabulario", "simulado"];
+var built = {};
+function refresh() { renderTech(); if (built.exame) renderBeltPanel(); }
+function showTab(name) {
+  if (TABS.indexOf(name) < 0) name = "tecnicas";
+  TABS.forEach(function (t) { $("v-" + t).hidden = t !== name; });
+  Array.prototype.forEach.call($("tabs").children, function (b) { b.setAttribute("aria-selected", b.dataset.tab === name); });
+  $("toolbar").hidden = name !== "tecnicas";
+  if (name === "exame") { renderExame(); built.exame = true; }
+  if (name === "historia" && !built.historia) { renderHistoria(); built.historia = true; }
+  if (name === "vocabulario" && !built.vocabulario) { renderVocabShell(); built.vocabulario = true; }
+  if (name === "simulado" && !built.simulado) { renderSimuladoSetup(); built.simulado = true; }
+}
+$("tabs").addEventListener("click", function (e) {
+  var b = e.target.closest(".tab"); if (!b) return;
+  try { location.hash = b.dataset.tab; } catch (x) {}
+  showTab(b.dataset.tab); window.scrollTo(0, 0);
+});
+window.addEventListener("hashchange", function () { showTab((location.hash || "").replace("#", "")); });
+
+/* ===== Eventos ===== */
+$("chips").addEventListener("click", function (e) {
+  var b = e.target.closest(".chip"); if (!b) return;
+  state.g = b.dataset.g;
+  Array.prototype.forEach.call($("chips").children, function (c) { c.setAttribute("aria-pressed", c === b); });
+  renderTech();
+});
+$("q").addEventListener("input", function (e) { state.q = e.target.value; renderTech(); });
+$("pend").addEventListener("change", function (e) { state.pend = e.target.checked; renderTech(); });
+$("kyoSel").addEventListener("change", function (e) { state.kyo = e.target.value; renderTech(); });
+$("list").addEventListener("click", function (e) {
+  var tk = e.target.closest("[data-tick]"); if (tk) { toggle(+tk.dataset.tick); return; }
+  var op = e.target.closest("[data-open]"); if (op) openModal(+op.dataset.open);
+});
+$("v-exame").addEventListener("click", function (e) {
+  var tk = e.target.closest("[data-tick]");
+  if (tk) { toggle(+tk.dataset.tick); if (built.exame) renderBeltPanel(); return; }
+  var c = e.target.closest("[data-tech]");
+  if (!c) return;
+  visible = DATA.slice(); openModal(+c.dataset.tech);
+});
+$("mClose").addEventListener("click", closeModal);
+$("ov").addEventListener("click", function (e) { if (e.target === $("ov")) closeModal(); });
+$("mDone").addEventListener("click", function () { toggle(cur); });
+
+$("mPrev").addEventListener("click", function () { step(-1); });
+$("mNext").addEventListener("click", function () { step(1); });
+document.addEventListener("keydown", function (e) {
+  if ($("ov").hidden) return;
+  if (e.key === "Escape") closeModal();
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === "ArrowRight") step(1);
+});
+var armed = false, armT;
+$("reset").addEventListener("click", function () {
+  var b = $("reset");
+  if (!armed) { armed = true; b.textContent = "Toque de novo para confirmar"; b.classList.add("warn"); armT = setTimeout(function () { armed = false; b.textContent = "Zerar progresso"; b.classList.remove("warn"); }, 3500); return; }
+  clearTimeout(armT); armed = false; b.textContent = "Zerar progresso"; b.classList.remove("warn");
+  done = {}; save(); refresh();
+});
+
+buildChips(); renderTech();
+showTab((location.hash || "").replace("#", ""));
+</script>
+</body>
+</html>
